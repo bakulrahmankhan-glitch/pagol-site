@@ -6,86 +6,224 @@
 <title>আপনি কি পাগল হতে চান?</title>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #1d1a2f;
-    --text: #fff4d6;
-    --yes: #ffd23f;
-    --yes-text: #1d1a2f;
-    --no: #ff5d73;
-    --no-text: #fff;
-  }
+  :root { --bg:#1d1a2f; --text:#fff4d6; --yes:#ffd23f; --yes-text:#1d1a2f; --no:#ff5d73; --card:#2b2745; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; min-height: 100%; }
+  html, body { margin:0; min-height:100%; }
   body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
-    padding: 24px 16px;
-    text-align: center;
+    background:var(--bg); color:var(--text);
+    font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-height:100vh; padding:64px 16px 24px; text-align:center;
   }
-  h1 {
-    font-size: clamp(1.8rem, 6vw, 3.4rem);
-    line-height: 1.3;
-    margin: 0 0 28px;
-    max-width: 20ch;
-  }
-  .buttons { display: flex; gap: 16px; }
-  button {
-    font: inherit;
-    font-weight: 700;
-    font-size: 1.4rem;
-    padding: 12px 40px;
-    border: 0;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: transform .12s ease;
-  }
-  button:hover { transform: scale(1.06); }
-  button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  #yes { background: var(--yes); color: var(--yes-text); }
-  #no  { background: var(--no);  color: var(--no-text); }
-  #photo {
-    display: none;
-    margin-top: 28px;
-    max-width: min(90vw, 480px);
-    max-height: 60vh;
-    border-radius: 12px;
-  }
-  @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+  h1 { font-size:clamp(1.8rem,6vw,3.4rem); line-height:1.3; margin:0 0 28px; max-width:20ch; }
+  .buttons { display:flex; gap:16px; }
+  button { font:inherit; font-weight:700; cursor:pointer; border:0; border-radius:999px; }
+  .buttons button { font-size:1.4rem; padding:12px 40px; transition:transform .12s ease; }
+  .buttons button:hover { transform:scale(1.06); }
+  button:focus-visible, input:focus-visible { outline:3px solid var(--text); outline-offset:3px; }
+  #yes { background:var(--yes); color:var(--yes-text); }
+  #no { background:var(--no); color:#fff; }
+  #photo { display:none; margin-top:28px; max-width:min(90vw,480px); max-height:60vh; border-radius:12px; }
+
+  .admin-btn { position:fixed; top:12px; left:12px; z-index:5; background:var(--card); color:var(--text); font-size:.95rem; padding:8px 16px; }
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.65); display:flex; align-items:center; justify-content:center; padding:16px; z-index:10; }
+  .modal[hidden] { display:none; }
+  .panel { background:var(--card); border-radius:16px; padding:20px; width:100%; max-width:420px; max-height:90vh; overflow-y:auto; text-align:left; }
+  .panel h2 { margin:0 0 14px; font-size:1.4rem; }
+  .panel h3 { margin:20px 0 8px; font-size:1.1rem; }
+  .panel label { display:block; margin:10px 0 4px; }
+  .panel input[type=text], .panel input[type=password] { width:100%; padding:10px 12px; border-radius:10px; border:0; font:inherit; }
+  .row { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }
+  .row button { padding:10px 20px; background:var(--yes); color:var(--yes-text); }
+  .row button.ghost { background:transparent; color:var(--text); border:1px solid var(--text); }
+  .msg { margin-top:10px; min-height:1.4em; font-size:.95rem; }
+  .visit { padding:8px 0; border-bottom:1px solid rgba(255,255,255,.15); font-size:.92rem; }
+  .visit b { color:var(--yes); }
+  .small { opacity:.75; font-size:.85rem; }
+  @media (prefers-reduced-motion: reduce) { .buttons button { transition:none; } }
 </style>
 </head>
 <body>
 
-<h1 id="message">আপনি কি পাগল হতে চান?</h1>
+<button class="admin-btn" id="adminBtn">অ্যাডমিন লগইন</button>
 
+<h1 id="message">আপনি কি পাগল হতে চান?</h1>
 <div class="buttons" id="buttons">
   <button id="yes">হ্যাঁ</button>
   <button id="no">না</button>
 </div>
-
 <img id="photo" src="photo.jpg.PNG" alt="ছবি">
 
-<script>
-  const message = document.getElementById('message');
-  const buttons = document.getElementById('buttons');
-  const photo = document.getElementById('photo');
+<!-- লগইন -->
+<div class="modal" id="loginModal" hidden>
+  <div class="panel">
+    <h2>অ্যাডমিন লগইন</h2>
+    <label for="user">ইউজার নেম</label>
+    <input type="text" id="user" autocomplete="username" autocapitalize="none">
+    <label for="pass">পাসওয়ার্ড</label>
+    <input type="password" id="pass" autocomplete="current-password">
+    <div class="msg" id="loginMsg"></div>
+    <div class="row">
+      <button id="loginGo">লগইন করুন</button>
+      <button class="ghost" id="loginClose">বন্ধ করুন</button>
+    </div>
+  </div>
+</div>
 
-  function show(text) {
-    message.textContent = text;
-    buttons.style.display = 'none';
-    photo.style.display = 'block';
+<!-- অ্যাডমিন প্যানেল -->
+<div class="modal" id="adminModal" hidden>
+  <div class="panel">
+    <h2>অ্যাডমিন প্যানেল</h2>
+    <h3>ছবি বদলান</h3>
+    <input type="file" id="file" accept="image/*">
+    <div class="row"><button id="saveImg">ছবি সেভ করুন</button></div>
+    <div class="msg" id="imgMsg"></div>
+
+    <h3>কারা ঢুকেছে (সর্বশেষ ১০০টি)</h3>
+    <p class="small">নাম বা ফোন নম্বর পাওয়া যায় না, শুধু ডিভাইস, ব্রাউজার ও সময় দেখা যায়।</p>
+    <div id="visits">লোড হচ্ছে...</div>
+
+    <div class="row">
+      <button class="ghost" id="logout">লগআউট</button>
+      <button class="ghost" id="adminClose">বন্ধ করুন</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, addDoc, collection, query, orderBy, limit, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA1IAcN14Ywmey_YpbelprsIuuGultedw8",
+  authDomain: "pagol-site.firebaseapp.com",
+  projectId: "pagol-site",
+  storageBucket: "pagol-site.firebasestorage.app",
+  messagingSenderId: "644434290270",
+  appId: "1:644434290270:web:4608ef66c1af31822cf6cf",
+  measurementId: "G-FHW3CQ2F6W"
+};
+
+const EMAIL_DOMAIN = "@pagol-site.app";
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const $ = id => document.getElementById(id);
+
+/* ---------- মূল পেজ ---------- */
+function show(text) {
+  $('message').textContent = text;
+  $('buttons').style.display = 'none';
+  $('photo').style.display = 'block';
+}
+$('yes').onclick = () => show('ধন্যবাদ আপনাকে পাগল হওয়ার জন্য');
+$('no').onclick = () => show('না বলে লাভ নেই আপনি পাগল হয়ে গেছেন');
+
+/* ---------- সেভ করা ছবি লোড ---------- */
+getDoc(doc(db, "config", "site")).then(s => {
+  if (s.exists() && s.data().image) $('photo').src = s.data().image;
+}).catch(() => {});
+
+/* ---------- ভিজিটর লগ ---------- */
+function deviceInfo() {
+  const ua = navigator.userAgent;
+  let device = "অজানা";
+  const m = ua.match(/Android[^;]*;\s*([^;)]+?)(?:\sBuild|\))/);
+  if (m) device = m[1].trim();
+  else if (/iPhone/.test(ua)) device = "iPhone";
+  else if (/iPad/.test(ua)) device = "iPad";
+  else if (/Windows/.test(ua)) device = "Windows কম্পিউটার";
+  else if (/Macintosh/.test(ua)) device = "Mac কম্পিউটার";
+  else if (/Linux/.test(ua)) device = "Linux";
+  const browser = /Edg\//.test(ua) ? "Edge" : /OPR\//.test(ua) ? "Opera" :
+    /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" :
+    /Firefox\//.test(ua) ? "Firefox" : "Other";
+  return { device, browser, screen: screen.width + "x" + screen.height, lang: navigator.language || "" };
+}
+if (!sessionStorage.getItem("logged")) {
+  sessionStorage.setItem("logged", "1");
+  addDoc(collection(db, "visits"), { ...deviceInfo(), time: serverTimestamp() }).catch(() => {});
+}
+
+/* ---------- লগইন ---------- */
+$('adminBtn').onclick = () => {
+  if (auth.currentUser) { openAdmin(); } else { $('loginModal').hidden = false; }
+};
+$('loginClose').onclick = () => $('loginModal').hidden = true;
+$('loginGo').onclick = async () => {
+  const u = $('user').value.trim().toLowerCase();
+  const p = $('pass').value;
+  $('loginMsg').textContent = "অপেক্ষা করুন...";
+  try {
+    await signInWithEmailAndPassword(auth, u + EMAIL_DOMAIN, p);
+    $('loginMsg').textContent = "";
+    $('pass').value = "";
+    $('loginModal').hidden = true;
+    openAdmin();
+  } catch (e) {
+    $('loginMsg').textContent = "ইউজার নেম বা পাসওয়ার্ড ভুল।";
   }
+};
 
-  document.getElementById('yes').addEventListener('click', () =>
-    show('ধন্যবাদ আপনাকে পাগল হওয়ার জন্য'));
+/* ---------- অ্যাডমিন প্যানেল ---------- */
+async function openAdmin() {
+  $('adminModal').hidden = false;
+  const box = $('visits');
+  box.textContent = "লোড হচ্ছে...";
+  try {
+    const snap = await getDocs(query(collection(db, "visits"), orderBy("time", "desc"), limit(100)));
+    box.textContent = "";
+    if (snap.empty) { box.textContent = "এখনো কেউ ঢোকেনি।"; return; }
+    snap.forEach(d => {
+      const v = d.data();
+      const row = document.createElement("div");
+      row.className = "visit";
+      const b = document.createElement("b");
+      b.textContent = v.device || "অজানা";
+      row.append(b, document.createTextNode(
+        " · " + (v.browser || "") + " · " + (v.screen || "") + " · " +
+        (v.time ? v.time.toDate().toLocaleString("bn-BD") : "")));
+      box.append(row);
+    });
+  } catch (e) {
+    box.textContent = "তালিকা লোড করা যায়নি।";
+  }
+}
+$('adminClose').onclick = () => $('adminModal').hidden = true;
+$('logout').onclick = async () => { await signOut(auth); $('adminModal').hidden = true; };
 
-  document.getElementById('no').addEventListener('click', () =>
-    show('না বলে লাভ নেই আপনি পাগল হয়ে গেছেন'));
+/* ---------- ছবি বদল ---------- */
+function resizeImage(file) {
+  return new Promise((res, rej) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(1, 800 / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * s);
+      c.height = Math.round(img.height * s);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      res(c.toDataURL("image/jpeg", 0.8));
+    };
+    img.onerror = rej;
+    img.src = url;
+  });
+}
+$('saveImg').onclick = async () => {
+  const f = $('file').files[0];
+  if (!f) { $('imgMsg').textContent = "আগে একটা ছবি বেছে নিন।"; return; }
+  $('imgMsg').textContent = "সেভ হচ্ছে...";
+  try {
+    const data = await resizeImage(f);
+    await setDoc(doc(db, "config", "site"), { image: data });
+    $('photo').src = data;
+    $('imgMsg').textContent = "ছবি বদলে গেছে।";
+  } catch (e) {
+    $('imgMsg').textContent = "সেভ করা যায়নি, আবার চেষ্টা করুন।";
+  }
+};
 </script>
 </body>
 </html>
