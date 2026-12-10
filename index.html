@@ -26,6 +26,7 @@
   #photo { display:none; margin-top:28px; max-width:min(90vw,480px); max-height:60vh; border-radius:12px; }
 
   .admin-btn { position:fixed; top:12px; left:12px; z-index:5; background:var(--card); color:var(--text); font-size:.95rem; padding:8px 16px; }
+  .back-btn { position:fixed; top:12px; right:12px; z-index:5; background:var(--card); color:var(--text); font-size:.95rem; padding:8px 16px; display:none; }
   .modal { position:fixed; inset:0; background:rgba(0,0,0,.65); display:flex; align-items:center; justify-content:center; padding:16px; z-index:10; }
   .modal[hidden] { display:none; }
   .panel { background:var(--card); border-radius:16px; padding:20px; width:100%; max-width:420px; max-height:90vh; overflow-y:auto; text-align:left; }
@@ -46,6 +47,7 @@
 <body>
 
 <button class="admin-btn" id="adminBtn">অ্যাডমিন লগইন</button>
+<button class="back-btn" id="backBtn">← ফিরে যান</button>
 
 <h1 id="message">আপনি কি পাগল হতে চান?</h1>
 <div class="buttons" id="buttons">
@@ -106,6 +108,7 @@ const firebaseConfig = {
 };
 
 const EMAIL_DOMAIN = "@pagol-site.app";
+const START_TEXT = "আপনি কি পাগল হতে চান?";
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
@@ -116,9 +119,17 @@ function show(text) {
   $('message').textContent = text;
   $('buttons').style.display = 'none';
   $('photo').style.display = 'block';
+  $('backBtn').style.display = 'block';
+}
+function goBack() {
+  $('message').textContent = START_TEXT;
+  $('buttons').style.display = '';
+  $('photo').style.display = 'none';
+  $('backBtn').style.display = 'none';
 }
 $('yes').onclick = () => show('ধন্যবাদ আপনাকে পাগল হওয়ার জন্য');
 $('no').onclick = () => show('না বলে লাভ নেই আপনি পাগল হয়ে গেছেন');
+$('backBtn').onclick = goBack;
 
 /* ---------- সেভ করা ছবি লোড ---------- */
 getDoc(doc(db, "config", "site")).then(s => {
