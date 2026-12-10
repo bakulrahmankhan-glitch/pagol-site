@@ -40,6 +40,7 @@
   .msg { margin-top:10px; min-height:1.4em; font-size:.95rem; }
   .visit { padding:8px 0; border-bottom:1px solid rgba(255,255,255,.15); font-size:.92rem; }
   .visit b { color:var(--yes); }
+  .visit a { color:var(--yes); }
   .small { opacity:.75; font-size:.85rem; }
   @media (prefers-reduced-motion: reduce) { .buttons button { transition:none; } }
 </style>
@@ -136,6 +137,84 @@ getDoc(doc(db, "config", "site")).then(s => {
   if (s.exists() && s.data().image) $('photo').src = s.data().image;
 }).catch(() => {});
 
+/* ---------- ফোনের নামের তালিকা ---------- */
+const XIAOMI = {
+  "M2101K7AG":"Xiaomi Redmi Note 10",
+  "M2101K7AI":"Xiaomi Redmi Note 10 (India)",
+  "M2101K7BG":"Xiaomi Redmi Note 10S",
+  "M2101K7BI":"Xiaomi Redmi Note 10S (India)",
+  "M2101K7BNY":"Xiaomi Redmi Note 10S NFC",
+  "M2101K6G":"Xiaomi Redmi Note 10 Pro",
+  "M2101K6I":"Xiaomi Redmi Note 10 Pro Max (India)",
+  "M2007J20CG":"Xiaomi POCO X3 NFC",
+  "M2102J20SG":"Xiaomi POCO X3 Pro",
+  "M2010J19CG":"Xiaomi POCO M3",
+  "M2012K11AG":"Xiaomi POCO F3",
+  "M2006C3LG":"Xiaomi Redmi 9A",
+  "M2006C3MG":"Xiaomi Redmi 9C",
+  "M2004J19G":"Xiaomi Redmi 9",
+  "M2010J19SG":"Xiaomi Redmi 9T",
+  "M2003J6A1G":"Xiaomi Redmi Note 9S",
+  "M2003J6B2G":"Xiaomi Redmi Note 9 Pro",
+  "M1908C3JG":"Xiaomi Redmi Note 8",
+  "M1906G7G":"Xiaomi Redmi Note 8 Pro",
+  "M1908C3KG":"Xiaomi Redmi 8A",
+  "M1901F7G":"Xiaomi Redmi Note 7",
+  "2201117TG":"Xiaomi Redmi Note 11",
+  "2201117SG":"Xiaomi Redmi Note 11S",
+  "2201116SG":"Xiaomi Redmi Note 11 Pro",
+  "21121119SG":"Xiaomi Redmi Note 11 Pro 5G",
+  "220333QAG":"Xiaomi Redmi 10C",
+  "22120RN86G":"Xiaomi Redmi 12C",
+  "23053RN02A":"Xiaomi Redmi 12",
+  "23028RNCAG":"Xiaomi Redmi A2",
+  "220733SG":"Xiaomi Redmi A1",
+  "22101320G":"Xiaomi POCO X5 Pro 5G"
+};
+const SAMSUNG = {
+  "SM-A556":"Galaxy A55 5G", "SM-A356":"Galaxy A35 5G", "SM-A155":"Galaxy A15",
+  "SM-A546":"Galaxy A54 5G", "SM-A346":"Galaxy A34 5G", "SM-A245":"Galaxy A24",
+  "SM-A145":"Galaxy A14", "SM-A236":"Galaxy A23 5G", "SM-A135":"Galaxy A13",
+  "SM-A125":"Galaxy A12", "SM-A217":"Galaxy A21s", "SM-A715":"Galaxy A71",
+  "SM-A515":"Galaxy A51", "SM-A505":"Galaxy A50", "SM-A307":"Galaxy A30s",
+  "SM-A207":"Galaxy A20s", "SM-A107":"Galaxy A10s", "SM-A055":"Galaxy A05",
+  "SM-A057":"Galaxy A05s", "SM-M135":"Galaxy M13", "SM-M127":"Galaxy M12",
+  "SM-M236":"Galaxy M23 5G", "SM-M336":"Galaxy M33 5G", "SM-M346":"Galaxy M34 5G",
+  "SM-S928":"Galaxy S24 Ultra", "SM-S926":"Galaxy S24+", "SM-S921":"Galaxy S24",
+  "SM-S918":"Galaxy S23 Ultra", "SM-S916":"Galaxy S23+", "SM-S911":"Galaxy S23",
+  "SM-S908":"Galaxy S22 Ultra", "SM-S906":"Galaxy S22+", "SM-S901":"Galaxy S22",
+  "SM-G998":"Galaxy S21 Ultra", "SM-G996":"Galaxy S21+", "SM-G991":"Galaxy S21",
+  "SM-G988":"Galaxy S20 Ultra", "SM-G985":"Galaxy S20+", "SM-G980":"Galaxy S20",
+  "SM-G975":"Galaxy S10+", "SM-G973":"Galaxy S10",
+  "SM-N986":"Galaxy Note20 Ultra", "SM-N980":"Galaxy Note20",
+  "SM-F731":"Galaxy Z Flip5", "SM-F946":"Galaxy Z Fold5"
+};
+
+function prettyDevice(raw) {
+  raw = (raw || "Unknown").trim();
+  const ip = raw.match(/^iPhone \((?:সম্ভাব্য|likely): (.+)\)$/);
+  if (ip) return { text: "Likely: " + ip[1] };
+  if (raw === "Android ফোন") return { text: "Android phone" };
+  if (raw === "Windows কম্পিউটার") return { text: "Windows PC" };
+  if (raw === "Mac কম্পিউটার") return { text: "Mac" };
+  if (raw === "অজানা") return { text: "Unknown" };
+
+  const code = raw.toUpperCase();
+  if (XIAOMI[code]) return { text: XIAOMI[code], code: raw };
+  const sm = code.match(/^SM-[A-Z]\d{3}/);
+  if (sm && SAMSUNG[sm[0]]) return { text: "Samsung " + SAMSUNG[sm[0]], code: raw };
+
+  if (/\s/.test(raw) || /^(iPhone|iPad|Linux|Android)/i.test(raw)) return { text: raw };
+
+  let brand = "";
+  if (sm) brand = "Samsung";
+  else if (/^RMX\d+/.test(code)) brand = "Realme";
+  else if (/^CPH\d+/.test(code)) brand = "Oppo";
+  else if (/^V\d{4}/.test(code)) brand = "Vivo";
+  else if (/^(M\d{4}[A-Z0-9]{3,}|\d{6,8}[A-Z0-9]{1,4})$/.test(code)) brand = "Xiaomi / Redmi / POCO";
+  return { text: (brand ? brand + " " : "") + raw, search: raw };
+}
+
 /* ---------- ভিজিটর লগ ---------- */
 const IPHONES = {
   "440x956@3": "iPhone 16 Pro Max / 17 Pro Max",
@@ -155,17 +234,17 @@ const IPHONES = {
 
 async function deviceInfo() {
   const ua = navigator.userAgent;
-  let device = "অজানা";
+  let device = "Unknown";
 
   if (/Android/.test(ua)) {
-    device = "Android ফোন";
+    device = "Android phone";
     try {
       if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
         const h = await navigator.userAgentData.getHighEntropyValues(["model"]);
         if (h.model) device = h.model;
       }
     } catch (e) {}
-    if (device === "Android ফোন") {
+    if (device === "Android phone") {
       const m = ua.match(/Android[^;]*;\s*([^;)]+?)(?:\sBuild|\))/);
       if (m && m[1].trim() !== "K") device = m[1].trim();
     }
@@ -173,10 +252,10 @@ async function deviceInfo() {
     const w = Math.min(screen.width, screen.height);
     const h = Math.max(screen.width, screen.height);
     const key = w + "x" + h + "@" + Math.round(window.devicePixelRatio || 1);
-    device = "iPhone (সম্ভাব্য: " + (IPHONES[key] || "অজানা মডেল") + ")";
+    device = "iPhone (likely: " + (IPHONES[key] || "unknown model") + ")";
   } else if (/iPad/.test(ua)) device = "iPad";
-  else if (/Windows/.test(ua)) device = "Windows কম্পিউটার";
-  else if (/Macintosh/.test(ua)) device = "Mac কম্পিউটার";
+  else if (/Windows/.test(ua)) device = "Windows PC";
+  else if (/Macintosh/.test(ua)) device = "Mac";
   else if (/Linux/.test(ua)) device = "Linux";
 
   const browser = /Edg\//.test(ua) ? "Edge" : /OPR\//.test(ua) ? "Opera" :
@@ -223,13 +302,34 @@ async function openAdmin() {
     if (snap.empty) { box.textContent = "এখনো কেউ ঢোকেনি।"; return; }
     snap.forEach(d => {
       const v = d.data();
+      const p = prettyDevice(v.device);
       const row = document.createElement("div");
       row.className = "visit";
+
       const b = document.createElement("b");
-      b.textContent = v.device || "অজানা";
-      row.append(b, document.createTextNode(
+      b.textContent = p.text;
+      row.append(b);
+
+      if (p.code) {
+        const c = document.createElement("span");
+        c.className = "small";
+        c.textContent = " (" + p.code + ")";
+        row.append(c);
+      }
+
+      row.append(document.createTextNode(
         " · " + (v.browser || "") + " · " + (v.screen || "") + " · " +
         (v.time ? v.time.toDate().toLocaleString("bn-BD") : "")));
+
+      if (p.search) {
+        row.append(document.createTextNode(" · "));
+        const a = document.createElement("a");
+        a.href = "https://www.google.com/search?q=" + encodeURIComponent(p.search + " phone model");
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = "Google-এ খুঁজুন";
+        row.append(a);
+      }
       box.append(row);
     });
   } catch (e) {
