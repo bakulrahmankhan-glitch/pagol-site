@@ -7,56 +7,79 @@
 <title>আপনি কি পাগল হতে চান?</title>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#1d1a2f; --text:#fff4d6; --yes:#ffd23f; --yes-text:#1d1a2f; --no:#ff5d73; --card:#2b2745; }
-  * { box-sizing: border-box; }
-  html, body { margin:0; min-height:100%; }
-  body {
-    background:var(--bg); color:var(--text);
-    font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    min-height:100vh; padding:64px 16px 24px; text-align:center;
-  }
-  h1 { font-size:clamp(1.8rem,6vw,3.4rem); line-height:1.3; margin:0 0 28px; max-width:20ch; }
-  .buttons { display:flex; gap:16px; }
-  button { font:inherit; font-weight:700; cursor:pointer; border:0; border-radius:999px; }
-  .buttons button { font-size:1.4rem; padding:12px 40px; transition:transform .12s ease; }
-  .buttons button:hover { transform:scale(1.06); }
-  button:focus-visible, input:focus-visible { outline:3px solid var(--text); outline-offset:3px; }
-  #yes { background:var(--yes); color:var(--yes-text); }
-  #no { background:var(--no); color:#fff; }
-  #photo { display:none; margin-top:28px; max-width:min(90vw,480px); max-height:60vh; border-radius:12px; }
-
-  .admin-btn { position:fixed; top:12px; left:12px; z-index:5; background:var(--card); color:var(--text); font-size:.95rem; padding:8px 16px; }
-  .back-btn { position:fixed; top:12px; right:12px; z-index:5; background:var(--card); color:var(--text); font-size:.95rem; padding:8px 16px; display:none; }
-  .modal { position:fixed; inset:0; background:rgba(0,0,0,.65); display:flex; align-items:center; justify-content:center; padding:16px; z-index:10; }
-  .modal[hidden] { display:none; }
-  .panel { background:var(--card); border-radius:16px; padding:20px; width:100%; max-width:420px; max-height:90vh; overflow-y:auto; text-align:left; }
-  .panel h2 { margin:0 0 14px; font-size:1.4rem; }
-  .panel h3 { margin:20px 0 8px; font-size:1.1rem; }
-  .panel label { display:block; margin:10px 0 4px; }
-  .panel input[type=text], .panel input[type=password] { width:100%; padding:10px 12px; border-radius:10px; border:0; font:inherit; }
-  .row { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }
-  .row button { padding:10px 20px; background:var(--yes); color:var(--yes-text); }
-  .row button.ghost { background:transparent; color:var(--text); border:1px solid var(--text); }
-  .msg { margin-top:10px; min-height:1.4em; font-size:.95rem; }
-  .visit { padding:8px 0; border-bottom:1px solid rgba(255,255,255,.15); font-size:.92rem; }
-  .visit b { color:var(--yes); }
-  .visit a { color:var(--yes); }
-  .small { opacity:.75; font-size:.85rem; }
-  @media (prefers-reduced-motion: reduce) { .buttons button { transition:none; } }
+  :root{--bg:#1d1a2f;--text:#fff4d6;--yes:#ffd23f;--yes-text:#1d1a2f;--no:#ff5d73;--card:#2b2745}
+  [data-theme=neon]{--bg:#05060f;--text:#e8fff3;--yes:#00ff9c;--yes-text:#05060f;--no:#ff2e93;--card:#101428}
+  [data-theme=sunset]{--bg:#3a1c3d;--text:#fff1e0;--yes:#ffb347;--yes-text:#3a1c3d;--no:#ff5e78;--card:#52284f}
+  [data-theme=ocean]{--bg:#06283d;--text:#e6f6ff;--yes:#47b5ff;--yes-text:#06283d;--no:#ff7b7b;--card:#0b3a57}
+  [data-theme=retro]{--bg:#f6ecd2;--text:#2b1f14;--yes:#2f9e44;--yes-text:#fff;--no:#d6336c;--card:#fff8e6}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{background:var(--bg);color:var(--text);font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;
+    min-height:100vh;display:flex;justify-content:center;align-items:center;padding:64px 16px 24px;text-align:center;overflow-x:hidden}
+  #stage{display:flex;flex-direction:column;align-items:center;width:100%}
+  h1{font-size:clamp(1.8rem,6vw,3.4rem);line-height:1.3;margin:0 0 16px;max-width:20ch}
+  .taunt{min-height:1.6em;margin:0 0 14px;font-size:1.1rem;opacity:.85}
+  .buttons{display:flex;gap:16px;align-items:center}
+  button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:999px}
+  .buttons button{font-size:1.4rem;padding:12px 40px;transition:transform .15s ease}
+  button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+  #yes{background:var(--yes);color:var(--yes-text)}
+  #no{background:var(--no);color:#fff;z-index:6}
+  #photo{margin-top:22px;max-width:min(90vw,480px);max-height:50vh;border-radius:12px}
+  .meter{width:min(80vw,320px);height:14px;border-radius:99px;background:rgba(127,127,127,.3);overflow:hidden;margin:0 auto 6px}
+  #bar{height:100%;width:0;background:var(--yes);transition:width 1.2s ease}
+  .spin{width:36px;height:36px;border:4px solid rgba(127,127,127,.3);border-top-color:var(--yes);border-radius:50%;animation:rot .8s linear infinite;margin:0 auto}
+  .share{margin-top:18px;background:var(--card);color:var(--text);padding:10px 22px;font-size:1rem}
+  .admin-btn{position:fixed;top:12px;left:12px;z-index:5;background:var(--card);color:var(--text);font-size:.95rem;padding:8px 16px}
+  .back-btn{position:fixed;top:12px;right:12px;z-index:5;background:var(--card);color:var(--text);font-size:.95rem;padding:8px 16px;display:none}
+  .float,.fall{position:fixed;pointer-events:none;user-select:none}
+  .float{bottom:-50px;opacity:.18;font-size:2rem;animation:up linear infinite}
+  .fall{top:-40px;font-size:1.6rem;z-index:20;animation:fall linear forwards}
+  .shake{animation:shake .6s}
+  @keyframes rot{to{transform:rotate(360deg)}}
+  @keyframes up{to{transform:translateY(-115vh) rotate(40deg)}}
+  @keyframes fall{to{transform:translateY(112vh) rotate(360deg)}}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-8px)}80%{transform:translateX(8px)}}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px;z-index:30}
+  .modal[hidden],[hidden]{display:none!important}
+  .panel{background:var(--card);color:var(--text);border-radius:16px;padding:20px;width:100%;max-width:440px;max-height:90vh;overflow-y:auto;text-align:left}
+  .panel h2{margin:0 0 14px;font-size:1.4rem}
+  .panel h3{margin:22px 0 8px;font-size:1.1rem}
+  .panel label{display:block;margin:10px 0 4px}
+  .panel input[type=text],.panel input[type=password],.panel select{width:100%;padding:10px 12px;border-radius:10px;border:0;font:inherit}
+  .chk{display:flex!important;gap:8px;align-items:center}
+  .row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .row button{padding:10px 20px;background:var(--yes);color:var(--yes-text)}
+  .row button.ghost{background:transparent;color:var(--text);border:1px solid var(--text)}
+  .msg{margin-top:10px;min-height:1.4em;font-size:.95rem}
+  .visit{padding:8px 0;border-bottom:1px solid rgba(127,127,127,.3);font-size:.92rem}
+  .visit b{color:var(--yes)}
+  .visit a{color:var(--yes)}
+  .small{opacity:.75;font-size:.85rem}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <button class="admin-btn" id="adminBtn">অ্যাডমিন লগইন</button>
 <button class="back-btn" id="backBtn">← ফিরে যান</button>
+<div id="bg" aria-hidden="true"></div>
 
-<h1 id="message">আপনি কি পাগল হতে চান?</h1>
-<div class="buttons" id="buttons">
-  <button id="yes">হ্যাঁ</button>
-  <button id="no">না</button>
-</div>
-<img id="photo" src="photo.jpg.PNG" alt="ছবি">
+<main id="stage">
+  <h1 id="message">আপনি কি পাগল হতে চান?</h1>
+  <p class="taunt" id="taunt"></p>
+  <div class="buttons" id="buttons">
+    <button id="yes">হ্যাঁ</button>
+    <button id="no">না</button>
+  </div>
+  <div id="loading" hidden><div class="spin"></div></div>
+  <div id="result" hidden>
+    <div class="meter"><div id="bar"></div></div>
+    <div id="pct"></div>
+    <img id="photo" src="photo.jpg.PNG" alt="ছবি">
+    <br><button class="share" id="share">বন্ধুকে পাঠান 🔗</button>
+  </div>
+</main>
 
 <!-- লগইন -->
 <div class="modal" id="loginModal" hidden>
@@ -78,12 +101,33 @@
 <div class="modal" id="adminModal" hidden>
   <div class="panel">
     <h2>অ্যাডমিন প্যানেল</h2>
+
+    <h3>সাইটের সেটিং</h3>
+    <label for="theme">ডিজাইন</label>
+    <select id="theme">
+      <option value="purple">বেগুনি (ডিফল্ট)</option>
+      <option value="neon">নিয়ন</option>
+      <option value="sunset">সানসেট</option>
+      <option value="ocean">ওশান</option>
+      <option value="retro">রেট্রো</option>
+    </select>
+    <label for="qText">প্রশ্ন</label>
+    <input type="text" id="qText">
+    <label for="yText">"হ্যাঁ" চাপলে যে লেখা আসবে</label>
+    <input type="text" id="yText">
+    <label for="nText">"না" চাপলে যে লেখা আসবে</label>
+    <input type="text" id="nText">
+    <label class="chk"><input type="checkbox" id="runaway"> "না" বাটন পালিয়ে যাবে</label>
+    <div class="row"><button id="saveCfg">সেটিং সেভ করুন</button></div>
+    <div class="msg" id="cfgMsg"></div>
+
     <h3>ছবি বদলান</h3>
     <input type="file" id="file" accept="image/*">
     <div class="row"><button id="saveImg">ছবি সেভ করুন</button></div>
     <div class="msg" id="imgMsg"></div>
 
-    <h3>কারা ঢুকেছে (সর্বশেষ ১০০টি)</h3>
+    <h3>কারা ঢুকেছে (সর্বশেষ ২০০টি)</h3>
+    <p class="small" id="stats"></p>
     <p class="small">নাম বা ফোন নম্বর পাওয়া যায় না, শুধু ডিভাইস, ব্রাউজার ও সময় দেখা যায়।</p>
     <div id="visits">লোড হচ্ছে...</div>
 
@@ -110,103 +154,166 @@ const firebaseConfig = {
 };
 
 const EMAIL_DOMAIN = "@pagol-site.app";
-const START_TEXT = "আপনি কি পাগল হতে চান?";
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const $ = id => document.getElementById(id);
+const bn = n => Number(n).toLocaleString("bn-BD");
 
-/* ---------- মূল পেজ ---------- */
-function show(text) {
-  $('message').textContent = text;
-  $('buttons').style.display = 'none';
-  $('photo').style.display = 'block';
-  $('backBtn').style.display = 'block';
+/* ---------- সেটিং ---------- */
+const cfg = {
+  theme: "purple",
+  question: "আপনি কি পাগল হতে চান?",
+  yesText: "ধন্যবাদ আপনাকে পাগল হওয়ার জন্য",
+  noText: "না বলে লাভ নেই আপনি পাগল হয়ে গেছেন",
+  runaway: true,
+  image: ""
+};
+let idle = true;
+function applyCfg() {
+  document.documentElement.dataset.theme = cfg.theme;
+  if (idle) $("message").textContent = cfg.question;
+  if (cfg.image) $("photo").src = cfg.image;
+}
+getDoc(doc(db, "config", "site")).then(s => {
+  if (s.exists()) Object.assign(cfg, s.data());
+  applyCfg();
+}).catch(() => {});
+
+/* ---------- ভাসমান ইমোজি ---------- */
+(function () {
+  const E = ["🤪", "🌀", "🤡", "✨", "🎈", "😜"];
+  for (let i = 0; i < 9; i++) {
+    const s = document.createElement("span");
+    s.className = "float";
+    s.textContent = E[i % E.length];
+    s.style.left = Math.random() * 95 + "vw";
+    s.style.animationDuration = 12 + Math.random() * 12 + "s";
+    s.style.animationDelay = -Math.random() * 20 + "s";
+    $("bg").append(s);
+  }
+})();
+
+/* ---------- পালানো "না" বাটন ---------- */
+const MAX = 7;
+let dodges = 0;
+const TAUNTS = ["ধরতে পারলে তো! 😏", "আরেকটু চেষ্টা করুন", "হাত কাঁপছে নাকি? 🤭", "এত সহজ না!",
+  "\"হ্যাঁ\" টা কত বড় হচ্ছে দেখুন 👀", "প্রায় ধরে ফেলেছিলেন!", "আর একটু... 😈"];
+
+function resetNo() {
+  const b = $("no");
+  b.style.position = b.style.left = b.style.top = "";
+}
+function dodge(e) {
+  if (!cfg.runaway || dodges >= MAX || !idle) return;
+  if (e && e.preventDefault) e.preventDefault();
+  dodges++;
+  const b = $("no");
+  if (dodges >= MAX) {
+    resetNo();
+    b.textContent = "ঠিক আছে 😔";
+    $("taunt").textContent = "আচ্ছা, আপনার জিত। এবার চাপুন।";
+    return;
+  }
+  b.style.position = "fixed";
+  const w = innerWidth - b.offsetWidth - 16, h = innerHeight - b.offsetHeight - 16;
+  b.style.left = Math.max(8, Math.random() * w) + "px";
+  b.style.top = Math.max(64, Math.random() * h) + "px";
+  $("yes").style.transform = "scale(" + Math.min(1 + dodges * 0.12, 1.7) + ")";
+  $("taunt").textContent = TAUNTS[(dodges - 1) % TAUNTS.length];
+  if (navigator.vibrate) navigator.vibrate(40);
+}
+$("no").addEventListener("pointerdown", dodge);
+$("no").addEventListener("pointerenter", e => { if (e.pointerType === "mouse") dodge(e); });
+
+/* ---------- নির্বাচন ও ফলাফল ---------- */
+function confetti() {
+  const E = ["🤪", "🎉", "🌀", "✨", "🤡", "🎈"];
+  for (let i = 0; i < 36; i++) {
+    const s = document.createElement("span");
+    s.className = "fall";
+    s.textContent = E[i % E.length];
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.animationDuration = 2 + Math.random() * 2.5 + "s";
+    s.style.animationDelay = Math.random() * 0.8 + "s";
+    document.body.append(s);
+    setTimeout(() => s.remove(), 5600);
+  }
+}
+function choose(kind) {
+  if (!idle) return;
+  idle = false;
+  logClick(kind);
+  $("buttons").style.display = "none";
+  $("taunt").textContent = "";
+  $("message").textContent = "আপনার পাগলামি পরীক্ষা করা হচ্ছে...";
+  $("loading").hidden = false;
+  setTimeout(() => {
+    $("loading").hidden = true;
+    $("message").textContent = kind === "yes" ? cfg.yesText : cfg.noText;
+    $("result").hidden = false;
+    $("backBtn").style.display = "block";
+    const pct = 90 + Math.floor(Math.random() * 11);
+    $("pct").textContent = "পাগলামি মিটার: " + bn(pct) + "%";
+    $("bar").style.width = "0";
+    requestAnimationFrame(() => requestAnimationFrame(() => { $("bar").style.width = pct + "%"; }));
+    confetti();
+    $("stage").classList.add("shake");
+    setTimeout(() => $("stage").classList.remove("shake"), 700);
+  }, 1500);
 }
 function goBack() {
-  $('message').textContent = START_TEXT;
-  $('buttons').style.display = '';
-  $('photo').style.display = 'none';
-  $('backBtn').style.display = 'none';
+  idle = true;
+  dodges = 0;
+  resetNo();
+  $("no").textContent = "না";
+  $("yes").style.transform = "";
+  $("buttons").style.display = "";
+  $("result").hidden = true;
+  $("backBtn").style.display = "none";
+  $("taunt").textContent = "";
+  $("message").textContent = cfg.question;
 }
-$('yes').onclick = () => show('ধন্যবাদ আপনাকে পাগল হওয়ার জন্য');
-$('no').onclick = () => show('না বলে লাভ নেই আপনি পাগল হয়ে গেছেন');
-$('backBtn').onclick = goBack;
-
-/* ---------- সেভ করা ছবি লোড ---------- */
-getDoc(doc(db, "config", "site")).then(s => {
-  if (s.exists() && s.data().image) $('photo').src = s.data().image;
-}).catch(() => {});
+$("yes").onclick = () => choose("yes");
+$("no").onclick = () => { if (cfg.runaway && dodges < MAX) { dodge(); return; } choose("no"); };
+$("backBtn").onclick = goBack;
+$("share").onclick = async () => {
+  const url = location.href.split("?")[0];
+  try {
+    if (navigator.share) await navigator.share({ title: cfg.question, url });
+    else { await navigator.clipboard.writeText(url); $("share").textContent = "লিংক কপি হয়েছে ✓"; }
+  } catch (e) {}
+};
 
 /* ---------- ফোনের নামের তালিকা ---------- */
 const XIAOMI = {
-  "M2101K7AG":"Xiaomi Redmi Note 10",
-  "M2101K7AI":"Xiaomi Redmi Note 10 (India)",
-  "M2101K7BG":"Xiaomi Redmi Note 10S",
-  "M2101K7BI":"Xiaomi Redmi Note 10S (India)",
-  "M2101K7BNY":"Xiaomi Redmi Note 10S NFC",
-  "M2101K6G":"Xiaomi Redmi Note 10 Pro",
-  "M2101K6I":"Xiaomi Redmi Note 10 Pro Max (India)",
-  "M2007J20CG":"Xiaomi POCO X3 NFC",
-  "M2102J20SG":"Xiaomi POCO X3 Pro",
-  "M2010J19CG":"Xiaomi POCO M3",
-  "M2012K11AG":"Xiaomi POCO F3",
-  "M2006C3LG":"Xiaomi Redmi 9A",
-  "M2006C3MG":"Xiaomi Redmi 9C",
-  "M2004J19G":"Xiaomi Redmi 9",
-  "M2010J19SG":"Xiaomi Redmi 9T",
-  "M2003J6A1G":"Xiaomi Redmi Note 9S",
-  "M2003J6B2G":"Xiaomi Redmi Note 9 Pro",
-  "M1908C3JG":"Xiaomi Redmi Note 8",
-  "M1906G7G":"Xiaomi Redmi Note 8 Pro",
-  "M1908C3KG":"Xiaomi Redmi 8A",
-  "M1901F7G":"Xiaomi Redmi Note 7",
-  "2201117TG":"Xiaomi Redmi Note 11",
-  "2201117SG":"Xiaomi Redmi Note 11S",
-  "2201116SG":"Xiaomi Redmi Note 11 Pro",
-  "21121119SG":"Xiaomi Redmi Note 11 Pro 5G",
-  "220333QAG":"Xiaomi Redmi 10C",
-  "22120RN86G":"Xiaomi Redmi 12C",
-  "23053RN02A":"Xiaomi Redmi 12",
-  "23028RNCAG":"Xiaomi Redmi A2",
-  "220733SG":"Xiaomi Redmi A1",
-  "22101320G":"Xiaomi POCO X5 Pro 5G"
+  "M2101K7AG":"Xiaomi Redmi Note 10", "M2101K7BG":"Xiaomi Redmi Note 10S", "M2101K7BI":"Xiaomi Redmi Note 10S (India)",
+  "M2101K6G":"Xiaomi Redmi Note 10 Pro", "M2007J20CG":"Xiaomi POCO X3 NFC", "M2102J20SG":"Xiaomi POCO X3 Pro",
+  "M2010J19CG":"Xiaomi POCO M3", "M2012K11AG":"Xiaomi POCO F3", "M2006C3LG":"Xiaomi Redmi 9A",
+  "M2006C3MG":"Xiaomi Redmi 9C", "M2004J19G":"Xiaomi Redmi 9", "M2003J6A1G":"Xiaomi Redmi Note 9S",
+  "M2003J6B2G":"Xiaomi Redmi Note 9 Pro", "M1908C3JG":"Xiaomi Redmi Note 8", "M1906G7G":"Xiaomi Redmi Note 8 Pro",
+  "2201117TG":"Xiaomi Redmi Note 11", "2201117SG":"Xiaomi Redmi Note 11S", "2201116SG":"Xiaomi Redmi Note 11 Pro",
+  "220333QAG":"Xiaomi Redmi 10C", "22120RN86G":"Xiaomi Redmi 12C", "23053RN02A":"Xiaomi Redmi 12"
 };
 const SAMSUNG = {
-  "SM-A556":"Galaxy A55 5G", "SM-A356":"Galaxy A35 5G", "SM-A155":"Galaxy A15",
-  "SM-A546":"Galaxy A54 5G", "SM-A346":"Galaxy A34 5G", "SM-A245":"Galaxy A24",
-  "SM-A145":"Galaxy A14", "SM-A236":"Galaxy A23 5G", "SM-A135":"Galaxy A13",
-  "SM-A125":"Galaxy A12", "SM-A217":"Galaxy A21s", "SM-A715":"Galaxy A71",
-  "SM-A515":"Galaxy A51", "SM-A505":"Galaxy A50", "SM-A307":"Galaxy A30s",
-  "SM-A207":"Galaxy A20s", "SM-A107":"Galaxy A10s", "SM-A055":"Galaxy A05",
-  "SM-A057":"Galaxy A05s", "SM-M135":"Galaxy M13", "SM-M127":"Galaxy M12",
-  "SM-M236":"Galaxy M23 5G", "SM-M336":"Galaxy M33 5G", "SM-M346":"Galaxy M34 5G",
-  "SM-S928":"Galaxy S24 Ultra", "SM-S926":"Galaxy S24+", "SM-S921":"Galaxy S24",
-  "SM-S918":"Galaxy S23 Ultra", "SM-S916":"Galaxy S23+", "SM-S911":"Galaxy S23",
-  "SM-S908":"Galaxy S22 Ultra", "SM-S906":"Galaxy S22+", "SM-S901":"Galaxy S22",
-  "SM-G998":"Galaxy S21 Ultra", "SM-G996":"Galaxy S21+", "SM-G991":"Galaxy S21",
-  "SM-G988":"Galaxy S20 Ultra", "SM-G985":"Galaxy S20+", "SM-G980":"Galaxy S20",
-  "SM-G975":"Galaxy S10+", "SM-G973":"Galaxy S10",
-  "SM-N986":"Galaxy Note20 Ultra", "SM-N980":"Galaxy Note20",
-  "SM-F731":"Galaxy Z Flip5", "SM-F946":"Galaxy Z Fold5"
+  "SM-A556":"Galaxy A55 5G", "SM-A356":"Galaxy A35 5G", "SM-A155":"Galaxy A15", "SM-A546":"Galaxy A54 5G",
+  "SM-A346":"Galaxy A34 5G", "SM-A245":"Galaxy A24", "SM-A145":"Galaxy A14", "SM-A135":"Galaxy A13",
+  "SM-A125":"Galaxy A12", "SM-A515":"Galaxy A51", "SM-A307":"Galaxy A30s", "SM-A207":"Galaxy A20s",
+  "SM-A107":"Galaxy A10s", "SM-A055":"Galaxy A05", "SM-M135":"Galaxy M13", "SM-S928":"Galaxy S24 Ultra",
+  "SM-S921":"Galaxy S24", "SM-S918":"Galaxy S23 Ultra", "SM-S911":"Galaxy S23", "SM-S908":"Galaxy S22 Ultra",
+  "SM-S901":"Galaxy S22", "SM-G998":"Galaxy S21 Ultra", "SM-G991":"Galaxy S21", "SM-G973":"Galaxy S10"
 };
-
 function prettyDevice(raw) {
   raw = (raw || "Unknown").trim();
   const ip = raw.match(/^iPhone \((?:সম্ভাব্য|likely): (.+)\)$/);
   if (ip) return { text: "Likely: " + ip[1] };
-  if (raw === "Android ফোন") return { text: "Android phone" };
-  if (raw === "Windows কম্পিউটার") return { text: "Windows PC" };
-  if (raw === "Mac কম্পিউটার") return { text: "Mac" };
-  if (raw === "অজানা") return { text: "Unknown" };
-
+  const map = { "Android ফোন": "Android phone", "Windows কম্পিউটার": "Windows PC", "Mac কম্পিউটার": "Mac", "অজানা": "Unknown" };
+  if (map[raw]) return { text: map[raw] };
   const code = raw.toUpperCase();
   if (XIAOMI[code]) return { text: XIAOMI[code], code: raw };
   const sm = code.match(/^SM-[A-Z]\d{3}/);
   if (sm && SAMSUNG[sm[0]]) return { text: "Samsung " + SAMSUNG[sm[0]], code: raw };
-
   if (/\s/.test(raw) || /^(iPhone|iPad|Linux|Android)/i.test(raw)) return { text: raw };
-
   let brand = "";
   if (sm) brand = "Samsung";
   else if (/^RMX\d+/.test(code)) brand = "Realme";
@@ -218,25 +325,17 @@ function prettyDevice(raw) {
 
 /* ---------- ভিজিটর লগ ---------- */
 const IPHONES = {
-  "440x956@3": "iPhone 16 Pro Max / 17 Pro Max",
-  "420x912@3": "iPhone Air",
+  "440x956@3": "iPhone 16 Pro Max / 17 Pro Max", "420x912@3": "iPhone Air",
   "430x932@3": "iPhone 14 Pro Max / 15 Plus / 15 Pro Max / 16 Plus",
-  "402x874@3": "iPhone 16 Pro / 17 / 17 Pro",
-  "393x852@3": "iPhone 14 Pro / 15 / 15 Pro / 16",
-  "428x926@3": "iPhone 12 Pro Max / 13 Pro Max / 14 Plus",
-  "390x844@3": "iPhone 12 / 12 Pro / 13 / 13 Pro / 14",
-  "375x812@3": "iPhone X / XS / 11 Pro / 12 mini / 13 mini",
-  "414x896@3": "iPhone XS Max / 11 Pro Max",
-  "414x896@2": "iPhone XR / 11",
-  "414x736@3": "iPhone 6 Plus / 7 Plus / 8 Plus",
-  "375x667@2": "iPhone 6 / 7 / 8 / SE 2 / SE 3",
-  "320x568@2": "iPhone 5 / SE 1"
+  "402x874@3": "iPhone 16 Pro / 17 / 17 Pro", "393x852@3": "iPhone 14 Pro / 15 / 15 Pro / 16",
+  "428x926@3": "iPhone 12 Pro Max / 13 Pro Max / 14 Plus", "390x844@3": "iPhone 12 / 13 / 14",
+  "375x812@3": "iPhone X / XS / 11 Pro / 12 mini / 13 mini", "414x896@3": "iPhone XS Max / 11 Pro Max",
+  "414x896@2": "iPhone XR / 11", "414x736@3": "iPhone 6 Plus / 7 Plus / 8 Plus",
+  "375x667@2": "iPhone 6 / 7 / 8 / SE 2 / SE 3"
 };
-
 async function deviceInfo() {
   const ua = navigator.userAgent;
   let device = "Unknown";
-
   if (/Android/.test(ua)) {
     device = "Android phone";
     try {
@@ -250,78 +349,77 @@ async function deviceInfo() {
       if (m && m[1].trim() !== "K") device = m[1].trim();
     }
   } else if (/iPhone/.test(ua)) {
-    const w = Math.min(screen.width, screen.height);
-    const h = Math.max(screen.width, screen.height);
-    const key = w + "x" + h + "@" + Math.round(window.devicePixelRatio || 1);
+    const w = Math.min(screen.width, screen.height), h = Math.max(screen.width, screen.height);
+    const key = w + "x" + h + "@" + Math.round(devicePixelRatio || 1);
     device = "iPhone (likely: " + (IPHONES[key] || "unknown model") + ")";
   } else if (/iPad/.test(ua)) device = "iPad";
   else if (/Windows/.test(ua)) device = "Windows PC";
   else if (/Macintosh/.test(ua)) device = "Mac";
   else if (/Linux/.test(ua)) device = "Linux";
-
   const browser = /Edg\//.test(ua) ? "Edge" : /OPR\//.test(ua) ? "Opera" :
     /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" :
     /Firefox\//.test(ua) ? "Firefox" : "Other";
   return { device, browser, screen: screen.width + "x" + screen.height, lang: navigator.language || "" };
 }
-
+let infoP;
+const getInfo = () => infoP || (infoP = deviceInfo());
+function logClick(choice) {
+  getInfo().then(i => addDoc(collection(db, "visits"), { ...i, kind: "click", choice, time: serverTimestamp() })).catch(() => {});
+}
 if (!sessionStorage.getItem("logged")) {
   sessionStorage.setItem("logged", "1");
-  deviceInfo().then(info =>
-    addDoc(collection(db, "visits"), { ...info, time: serverTimestamp() })
-  ).catch(() => {});
+  getInfo().then(i => addDoc(collection(db, "visits"), { ...i, kind: "visit", time: serverTimestamp() })).catch(() => {});
 }
 
 /* ---------- লগইন ---------- */
-$('adminBtn').onclick = () => {
-  if (auth.currentUser) { openAdmin(); } else { $('loginModal').hidden = false; }
-};
-$('loginClose').onclick = () => $('loginModal').hidden = true;
-$('loginGo').onclick = async () => {
-  const u = $('user').value.trim().toLowerCase();
-  const p = $('pass').value;
-  $('loginMsg').textContent = "অপেক্ষা করুন...";
+$("adminBtn").onclick = () => { if (auth.currentUser) openAdmin(); else $("loginModal").hidden = false; };
+$("loginClose").onclick = () => $("loginModal").hidden = true;
+$("loginGo").onclick = async () => {
+  const u = $("user").value.trim().toLowerCase(), p = $("pass").value;
+  $("loginMsg").textContent = "অপেক্ষা করুন...";
   try {
     await signInWithEmailAndPassword(auth, u + EMAIL_DOMAIN, p);
-    $('loginMsg').textContent = "";
-    $('pass').value = "";
-    $('loginModal').hidden = true;
+    $("loginMsg").textContent = "";
+    $("pass").value = "";
+    $("loginModal").hidden = true;
     openAdmin();
   } catch (e) {
-    $('loginMsg').textContent = "ইউজার নেম বা পাসওয়ার্ড ভুল।";
+    $("loginMsg").textContent = "ইউজার নেম বা পাসওয়ার্ড ভুল।";
   }
 };
 
 /* ---------- অ্যাডমিন প্যানেল ---------- */
 async function openAdmin() {
-  $('adminModal').hidden = false;
-  const box = $('visits');
+  $("adminModal").hidden = false;
+  $("theme").value = cfg.theme;
+  $("qText").value = cfg.question;
+  $("yText").value = cfg.yesText;
+  $("nText").value = cfg.noText;
+  $("runaway").checked = !!cfg.runaway;
+  const box = $("visits");
   box.textContent = "লোড হচ্ছে...";
   try {
-    const snap = await getDocs(query(collection(db, "visits"), orderBy("time", "desc"), limit(100)));
+    const snap = await getDocs(query(collection(db, "visits"), orderBy("time", "desc"), limit(200)));
     box.textContent = "";
-    if (snap.empty) { box.textContent = "এখনো কেউ ঢোকেনি।"; return; }
+    let visits = 0, yes = 0, no = 0;
     snap.forEach(d => {
       const v = d.data();
+      if (v.kind === "click") { v.choice === "yes" ? yes++ : no++; } else visits++;
       const p = prettyDevice(v.device);
       const row = document.createElement("div");
       row.className = "visit";
-
+      if (v.kind === "click") row.append(document.createTextNode("👉 " + (v.choice === "yes" ? "হ্যাঁ" : "না") + " বেছেছে: "));
       const b = document.createElement("b");
       b.textContent = p.text;
       row.append(b);
-
       if (p.code) {
         const c = document.createElement("span");
         c.className = "small";
         c.textContent = " (" + p.code + ")";
         row.append(c);
       }
-
-      row.append(document.createTextNode(
-        " · " + (v.browser || "") + " · " + (v.screen || "") + " · " +
+      row.append(document.createTextNode(" · " + (v.browser || "") + " · " + (v.screen || "") + " · " +
         (v.time ? v.time.toDate().toLocaleString("bn-BD") : "")));
-
       if (p.search) {
         row.append(document.createTextNode(" · "));
         const a = document.createElement("a");
@@ -333,12 +431,33 @@ async function openAdmin() {
       }
       box.append(row);
     });
+    $("stats").textContent = "ঢুকেছে: " + bn(visits) + " · হ্যাঁ: " + bn(yes) + " · না: " + bn(no);
+    if (snap.empty) box.textContent = "এখনো কেউ ঢোকেনি।";
   } catch (e) {
     box.textContent = "তালিকা লোড করা যায়নি।";
   }
 }
-$('adminClose').onclick = () => $('adminModal').hidden = true;
-$('logout').onclick = async () => { await signOut(auth); $('adminModal').hidden = true; };
+$("adminClose").onclick = () => $("adminModal").hidden = true;
+$("logout").onclick = async () => { await signOut(auth); $("adminModal").hidden = true; };
+
+$("saveCfg").onclick = async () => {
+  const n = {
+    theme: $("theme").value,
+    question: $("qText").value.trim() || cfg.question,
+    yesText: $("yText").value.trim() || cfg.yesText,
+    noText: $("nText").value.trim() || cfg.noText,
+    runaway: $("runaway").checked
+  };
+  $("cfgMsg").textContent = "সেভ হচ্ছে...";
+  try {
+    await setDoc(doc(db, "config", "site"), n, { merge: true });
+    Object.assign(cfg, n);
+    applyCfg();
+    $("cfgMsg").textContent = "সেটিং সেভ হয়েছে।";
+  } catch (e) {
+    $("cfgMsg").textContent = "সেভ করা যায়নি, আবার চেষ্টা করুন।";
+  }
+};
 
 /* ---------- ছবি বদল ---------- */
 function resizeImage(file) {
@@ -358,17 +477,18 @@ function resizeImage(file) {
     img.src = url;
   });
 }
-$('saveImg').onclick = async () => {
-  const f = $('file').files[0];
-  if (!f) { $('imgMsg').textContent = "আগে একটা ছবি বেছে নিন।"; return; }
-  $('imgMsg').textContent = "সেভ হচ্ছে...";
+$("saveImg").onclick = async () => {
+  const f = $("file").files[0];
+  if (!f) { $("imgMsg").textContent = "আগে একটা ছবি বেছে নিন।"; return; }
+  $("imgMsg").textContent = "সেভ হচ্ছে...";
   try {
     const data = await resizeImage(f);
-    await setDoc(doc(db, "config", "site"), { image: data });
-    $('photo').src = data;
-    $('imgMsg').textContent = "ছবি বদলে গেছে।";
+    await setDoc(doc(db, "config", "site"), { image: data }, { merge: true });
+    cfg.image = data;
+    $("photo").src = data;
+    $("imgMsg").textContent = "ছবি বদলে গেছে।";
   } catch (e) {
-    $('imgMsg').textContent = "সেভ করা যায়নি, আবার চেষ্টা করুন।";
+    $("imgMsg").textContent = "সেভ করা যায়নি, আবার চেষ্টা করুন।";
   }
 };
 </script>
