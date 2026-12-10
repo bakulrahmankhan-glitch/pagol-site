@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>আপনি কি পাগল হতে চান?</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1d1a2f;
+    --text: #fff4d6;
+    --yes: #ffd23f;
+    --yes-text: #1d1a2f;
+    --no: #ff5d73;
+    --no-text: #fff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px 16px;
+    text-align: center;
+  }
+  h1 {
+    font-size: clamp(1.8rem, 6vw, 3.4rem);
+    line-height: 1.3;
+    margin: 0 0 28px;
+    max-width: 20ch;
+  }
+  .buttons { display: flex; gap: 16px; }
+  button {
+    font: inherit;
+    font-weight: 700;
+    font-size: 1.4rem;
+    padding: 12px 40px;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform .12s ease;
+  }
+  button:hover { transform: scale(1.06); }
+  button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  #yes { background: var(--yes); color: var(--yes-text); }
+  #no  { background: var(--no);  color: var(--no-text); }
+  #photo {
+    display: none;
+    margin-top: 28px;
+    max-width: min(90vw, 480px);
+    max-height: 60vh;
+    border-radius: 12px;
+  }
+  @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+</style>
+</head>
+<body>
+
+<h1 id="message">আপনি কি পাগল হতে চান?</h1>
+
+<div class="buttons" id="buttons">
+  <button id="yes">হ্যাঁ</button>
+  <button id="no">না</button>
+</div>
+
+<!-- আপনার ছবির ফাইলের নাম এখানে দিন (ছবিটা index.html এর পাশেই রাখুন) -->
+<img id="photo" src="photo.jpg" alt="ছবি">
+
+<script>
+  const message = document.getElementById('message');
+  const buttons = document.getElementById('buttons');
+  const photo = document.getElementById('photo');
+
+  function show(text) {
+    message.textContent = text;
+    buttons.style.display = 'none';
+    photo.style.display = 'block';
+  }
+
+  document.getElementById('yes').addEventListener('click', () =>
+    show('ধন্যবাদ আপনাকে পাগল হওয়ার জন্য'));
+
+  document.getElementById('no').addEventListener('click', () =>
+    show('না বলে লাভ নেই আপনি পাগল হয়ে গেছেন'));
+</script>
+</body>
+</html>
