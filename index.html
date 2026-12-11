@@ -16,30 +16,39 @@
   [data-theme=matrix]{--bg:#000;--text:#39ff14;--yes:#39ff14;--yes-text:#000;--no:#ff3131;--card:#0a1a0a}
   [data-theme=galaxy]{--bg:#0b0030;--text:#f0e6ff;--yes:#c77dff;--yes-text:#10002b;--no:#ff6bb3;--card:#240046}
   [data-theme=galaxy] body{background:radial-gradient(circle at 30% 20%,#3a1c7a,#0b0030 60%)}
+  [data-theme=lava]{--bg:#1a0500;--text:#ffe9d6;--yes:#ff9f1c;--yes-text:#1a0500;--no:#e71d36;--card:#330c00}
+  [data-theme=forest]{--bg:#0d2818;--text:#e8f5e9;--yes:#95d5b2;--yes-text:#0d2818;--no:#ff8fab;--card:#1b4332}
+  [data-theme=ice]{--bg:#e8f4fd;--text:#0b2545;--yes:#1e88e5;--yes-text:#fff;--no:#e53935;--card:#fff}
   *{box-sizing:border-box}
   html,body{margin:0;min-height:100%}
   body{background:var(--bg);color:var(--text);font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;
-    min-height:100vh;display:flex;justify-content:center;align-items:center;padding:64px 16px 40px;text-align:center;overflow-x:hidden}
+    min-height:100vh;display:flex;justify-content:center;align-items:center;padding:64px 16px 70px;text-align:center;overflow-x:hidden}
   #stage{display:flex;flex-direction:column;align-items:center;width:100%}
   h1{font-size:clamp(1.8rem,6vw,3.4rem);line-height:1.3;margin:0 0 16px;max-width:20ch;cursor:default}
-  .taunt{min-height:1.6em;margin:0 0 14px;font-size:1.1rem;opacity:.85;max-width:30ch}
-  .buttons{display:flex;gap:16px;align-items:center}
+  .taunt{min-height:1.6em;margin:0 0 14px;font-size:1.1rem;opacity:.85;max-width:32ch}
+  .buttons{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap}
   button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:999px}
   .buttons button{font-size:1.4rem;padding:12px 40px;transition:transform .15s ease}
   button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--text);outline-offset:3px}
-  #yes{background:var(--yes);color:var(--yes-text)}
-  #no{background:var(--no);color:#fff;z-index:6}
-  #photo{margin-top:18px;max-width:min(90vw,480px);max-height:40vh;border-radius:12px}
+  #yes{background:var(--yes);color:var(--yes-text);order:1}
+  #no,.clone{background:var(--no);color:#fff;order:2}
+  #no{z-index:6}
+  .flip #yes{order:2}
+  .flip #no{order:1}
+  #photo{margin-top:16px;max-width:min(90vw,480px);max-height:34vh;border-radius:12px}
   .meter{width:min(80vw,320px);height:14px;border-radius:99px;background:rgba(127,127,127,.3);overflow:hidden;margin:0 auto 6px}
   #bar{height:100%;width:0;background:var(--yes);transition:width 1.2s ease}
   .level{font-size:1.25rem;font-weight:700;margin-top:4px}
+  .report{margin:12px auto 0;max-width:min(90vw,420px);text-align:left;background:var(--card);border-radius:12px;padding:10px 16px;font-size:1rem}
+  .report div{padding:3px 0}
   .spin{width:36px;height:36px;border:4px solid rgba(127,127,127,.3);border-top-color:var(--yes);border-radius:50%;animation:rot .8s linear infinite;margin:0 auto}
-  .share{margin-top:14px;background:var(--card);color:var(--text);padding:10px 22px;font-size:1rem;display:inline-block;text-decoration:none;border-radius:999px;font-weight:700}
-  .nameIn{margin-top:16px;width:min(80vw,320px);padding:10px 14px;border-radius:12px;border:0;font:inherit;text-align:center}
+  .share{margin-top:12px;background:var(--card);color:var(--text);padding:10px 22px;font-size:1rem;display:inline-block;text-decoration:none;border-radius:999px;font-weight:700}
+  .nameIn{margin-top:14px;width:min(80vw,320px);padding:10px 14px;border-radius:12px;border:0;font:inherit;text-align:center}
   #certImg{margin-top:14px;max-width:min(92vw,520px);border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
   .admin-btn{position:fixed;top:12px;left:12px;z-index:5;background:var(--card);color:var(--text);font-size:.95rem;padding:8px 16px}
   .back-btn{position:fixed;top:12px;right:12px;z-index:5;background:var(--card);color:var(--text);font-size:.95rem;padding:8px 16px;display:none}
   .snd{position:fixed;bottom:12px;left:12px;z-index:5;background:var(--card);color:var(--text);font-size:1.1rem;padding:8px 14px}
+  .toast{position:fixed;bottom:64px;left:50%;transform:translateX(-50%);background:var(--card);color:var(--text);padding:10px 18px;border-radius:999px;z-index:25;box-shadow:0 4px 18px rgba(0,0,0,.4);font-size:.95rem;max-width:90vw;text-align:center}
   .float,.fall,.trail{position:fixed;pointer-events:none;user-select:none}
   .float{bottom:-50px;opacity:.18;font-size:2rem;animation:up linear infinite}
   .fall{top:-40px;font-size:1.6rem;z-index:20;animation:fall linear forwards}
@@ -61,6 +70,7 @@
   .row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
   .row button{padding:10px 20px;background:var(--yes);color:var(--yes-text)}
   .row button.ghost{background:transparent;color:var(--text);border:1px solid var(--text)}
+  .opt{display:block;width:100%;margin:8px 0;padding:12px 16px;border-radius:12px;background:var(--yes);color:var(--yes-text);font-size:1rem;text-align:left}
   .msg{margin-top:10px;min-height:1.4em;font-size:.95rem}
   .visit{padding:8px 0;border-bottom:1px solid rgba(127,127,127,.3);font-size:.92rem}
   .visit b{color:var(--yes)}
@@ -74,6 +84,7 @@
 <button class="admin-btn" id="adminBtn">অ্যাডমিন লগইন</button>
 <button class="back-btn" id="backBtn">← ফিরে যান</button>
 <button class="snd" id="sndBtn" aria-label="সাউন্ড চালু বা বন্ধ">🔊</button>
+<div class="toast" id="toast" hidden></div>
 <div id="bg" aria-hidden="true"></div>
 
 <main id="stage">
@@ -89,6 +100,8 @@
     <div id="pct"></div>
     <div class="level" id="level"></div>
     <img id="photo" src="photo.jpg.PNG" alt="ছবি">
+    <div class="report" id="report"></div>
+    <button class="share" id="quizBtn">🧪 কোন টাইপের পাগল আপনি?</button>
     <div id="certArea">
       <input class="nameIn" id="nameIn" type="text" maxlength="30" placeholder="আপনার নাম লিখুন (সার্টিফিকেটের জন্য)">
       <br><button class="share" id="certBtn">সার্টিফিকেট বানান 📜</button>
@@ -100,6 +113,15 @@
     <br><button class="share" id="share">বন্ধুকে পাঠান 🔗</button>
   </div>
 </main>
+
+<!-- কুইজ -->
+<div class="modal" id="quizModal" hidden>
+  <div class="panel">
+    <h2 id="qzTitle"></h2>
+    <div id="qzBody"></div>
+    <div class="row"><button class="ghost" id="qzClose">বন্ধ করুন</button></div>
+  </div>
+</div>
 
 <!-- লগইন -->
 <div class="modal" id="loginModal" hidden>
@@ -133,14 +155,26 @@
       <option value="candy">ক্যান্ডি</option>
       <option value="matrix">ম্যাট্রিক্স</option>
       <option value="galaxy">গ্যালাক্সি</option>
+      <option value="lava">লাভা</option>
+      <option value="forest">ফরেস্ট</option>
+      <option value="ice">আইস</option>
     </select>
+    <label class="chk"><input type="checkbox" id="randomTheme"> প্রতিবার র‍্যান্ডম ডিজাইন</label>
     <label for="qText">প্রশ্ন</label>
     <input type="text" id="qText">
     <label for="yText">"হ্যাঁ" চাপলে যে লেখা আসবে</label>
     <input type="text" id="yText">
     <label for="nText">"না" চাপলে যে লেখা আসবে</label>
     <input type="text" id="nText">
-    <label for="dodgeMax">"না" বাটন কতবার পালাবে</label>
+    <label for="noMode">"না" বাটনের খেলা</label>
+    <select id="noMode">
+      <option value="none">সরাসরি (কোনো খেলা নেই)</option>
+      <option value="runaway">পালিয়ে যাবে</option>
+      <option value="shrink">ছোট হতে থাকবে</option>
+      <option value="swap">জায়গা বদলাবে</option>
+      <option value="clone">কপি হয়ে ভরে যাবে</option>
+    </select>
+    <label for="dodgeMax">"না" বাটন কতবার খেলবে</label>
     <select id="dodgeMax">
       <option value="3">৩ বার</option>
       <option value="5">৫ বার</option>
@@ -148,9 +182,12 @@
       <option value="10">১০ বার</option>
       <option value="15">১৫ বার</option>
     </select>
-    <label class="chk"><input type="checkbox" id="runaway"> "না" বাটন পালিয়ে যাবে</label>
     <label class="chk"><input type="checkbox" id="chain"> "হ্যাঁ" চাপলে আরও প্রশ্ন আসবে</label>
     <label class="chk"><input type="checkbox" id="cert"> সার্টিফিকেট বানানোর সুবিধা</label>
+    <label class="chk"><input type="checkbox" id="quiz"> কুইজ</label>
+    <label class="chk"><input type="checkbox" id="counter"> কতবার এলেন তার খোঁচা</label>
+    <label class="chk"><input type="checkbox" id="toasts"> ভুয়া নোটিফিকেশন (মজার)</label>
+    <label class="chk"><input type="checkbox" id="shake"> ফোন ঝাঁকালে মজার বার্তা</label>
     <label class="chk"><input type="checkbox" id="sound"> সাউন্ড</label>
     <label class="chk"><input type="checkbox" id="trail"> আঙুল বা মাউসের পেছনে ইমোজি</label>
     <div class="row"><button id="saveCfg">সেটিং সেভ করুন</button></div>
@@ -164,6 +201,7 @@
     <h3>কারা ঢুকেছে (সর্বশেষ ২০০টি)</h3>
     <p class="small" id="stats"></p>
     <p class="small">নাম বা ফোন নম্বর পাওয়া যায় না, শুধু ডিভাইস, ব্রাউজার ও সময় দেখা যায়।</p>
+    <div class="row"><button class="ghost" id="copyList">তালিকা কপি করুন 📋</button></div>
     <div id="visits">লোড হচ্ছে...</div>
 
     <div class="row">
@@ -194,27 +232,55 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 const $ = id => document.getElementById(id);
 const bn = n => Number(n).toLocaleString("bn-BD");
+const pick = a => a[Math.floor(Math.random() * a.length)];
 
 /* ---------- সেটিং ---------- */
+const THEMES = ["purple","neon","sunset","ocean","retro","candy","matrix","galaxy","lava","forest","ice"];
+const rndTheme = pick(THEMES);
 const cfg = {
-  theme: "purple",
+  theme: "purple", randomTheme: false,
   question: "আপনি কি পাগল হতে চান?",
   yesText: "ধন্যবাদ আপনাকে পাগল হওয়ার জন্য",
   noText: "না বলে লাভ নেই আপনি পাগল হয়ে গেছেন",
-  runaway: true, dodgeMax: 7, chain: true, cert: true, sound: true, trail: true,
+  noMode: "runaway", dodgeMax: 7,
+  chain: true, cert: true, quiz: true, counter: true, toasts: true, shake: true, sound: true, trail: true,
   image: ""
 };
 let idle = true, chainStep = 0, dodges = 0, lastDodge = 0, muted = false;
 
+let vc = 1;
+try { vc = (parseInt(localStorage.getItem("vc") || "0", 10) || 0) + 1; localStorage.setItem("vc", String(vc)); } catch (e) {}
+
+function greet() {
+  if (cfg.counter && vc >= 2) {
+    return pick([
+      "এই নিয়ে " + bn(vc) + " বার এলেন! আপনি তো আগে থেকেই পাগল 😂",
+      bn(vc) + " বার! এত ভালোবাসা? 🥰",
+      "আবার এলেন? " + bn(vc) + "তম বার... আমরা টের পাচ্ছি 🤭"
+    ]);
+  }
+  const h = new Date().getHours();
+  if (h >= 23 || h < 5) return "এত রাতে জেগে আছেন? পাগলামির লক্ষণ 🌙";
+  if (h < 12) return "সকাল সকাল পাগল হতে এলেন? ☀️";
+  if (h < 17) return "দুপুরে কাজ নেই বুঝি? 😄";
+  return "সন্ধ্যায় আড্ডা দিতে এলেন? 🌆";
+}
+
 function applyCfg() {
-  document.documentElement.dataset.theme = cfg.theme;
+  document.documentElement.dataset.theme = cfg.randomTheme ? rndTheme : cfg.theme;
   if (idle && chainStep === 0) $("message").textContent = cfg.question;
+  if (idle && chainStep === 0 && dodges === 0) $("taunt").textContent = greet();
   if (cfg.image) $("photo").src = cfg.image;
   $("sndBtn").style.display = cfg.sound ? "" : "none";
   $("certArea").hidden = !cfg.cert;
+  $("quizBtn").hidden = !cfg.quiz;
 }
 getDoc(doc(db, "config", "site")).then(s => {
-  if (s.exists()) Object.assign(cfg, s.data());
+  if (s.exists()) {
+    const d = s.data();
+    Object.assign(cfg, d);
+    if (!d.noMode && d.runaway === false) cfg.noMode = "none";
+  }
   applyCfg();
 }).catch(() => {});
 
@@ -234,6 +300,41 @@ function beep(freq, dur, type = "sine", vol = 0.07, delay = 0) {
 }
 const winSound = () => [523, 659, 784, 1046].forEach((f, i) => beep(f, 0.18, "triangle", 0.09, i * 0.11));
 $("sndBtn").onclick = () => { muted = !muted; $("sndBtn").textContent = muted ? "🔇" : "🔊"; };
+
+/* ---------- টোস্ট ---------- */
+let tt;
+function showToast(text, ms = 3500) {
+  $("toast").textContent = text;
+  $("toast").hidden = false;
+  clearTimeout(tt);
+  tt = setTimeout(() => { $("toast").hidden = true; }, ms);
+}
+const NAMES = ["রাহিম", "করিম", "সুমি", "তানভীর", "মিম", "রনি", "নুসরাত", "শুভ", "তিথি", "ফাহিম"];
+(function toastLoop() {
+  setTimeout(() => {
+    if (cfg.toasts && idle && !document.hidden && $("adminModal").hidden && $("loginModal").hidden && $("quizModal").hidden) {
+      showToast(pick(NAMES) + " এইমাত্র পাগল হলো 🤪");
+    }
+    toastLoop();
+  }, 9000 + Math.random() * 6000);
+})();
+
+/* ---------- ঝাঁকুনি ---------- */
+let lx = 0, ly = 0, lz = 0, lastShake = 0;
+addEventListener("devicemotion", e => {
+  if (!cfg.shake) return;
+  const a = e.accelerationIncludingGravity;
+  if (!a || a.x == null) return;
+  const d = Math.abs(a.x - lx) + Math.abs(a.y - ly) + Math.abs(a.z - lz);
+  lx = a.x; ly = a.y; lz = a.z;
+  if (d > 45 && Date.now() - lastShake > 4000) {
+    lastShake = Date.now();
+    showToast("ঝাঁকাবেন না! মাথা ঘুরছে 😵");
+    $("stage").classList.add("shake");
+    setTimeout(() => $("stage").classList.remove("shake"), 700);
+    beep(250, 0.3, "sawtooth");
+  }
+});
 
 /* ---------- ভাসমান ইমোজি ও ট্রেইল ---------- */
 (function () {
@@ -257,7 +358,7 @@ addEventListener("pointermove", e => {
   lastTrail = n;
   const s = document.createElement("span");
   s.className = "trail";
-  s.textContent = TR[Math.floor(Math.random() * TR.length)];
+  s.textContent = pick(TR);
   s.style.left = e.clientX + "px";
   s.style.top = e.clientY + "px";
   document.body.append(s);
@@ -265,20 +366,10 @@ addEventListener("pointermove", e => {
 });
 
 /* ---------- ছোট ছোট চমক ---------- */
-function greet() {
-  const h = new Date().getHours();
-  if (h >= 23 || h < 5) return "এত রাতে জেগে আছেন? পাগলামির লক্ষণ 🌙";
-  if (h < 12) return "সকাল সকাল পাগল হতে এলেন? ☀️";
-  if (h < 17) return "দুপুরে কাজ নেই বুঝি? 😄";
-  return "সন্ধ্যায় আড্ডা দিতে এলেন? 🌆";
-}
-$("taunt").textContent = greet();
-
 const T0 = document.title;
 document.addEventListener("visibilitychange", () => {
   document.title = document.hidden ? "কই যাচ্ছেন? 😢" : T0;
 });
-
 let tapN = 0, tapT = 0;
 $("message").addEventListener("click", () => {
   const n = Date.now();
@@ -292,44 +383,87 @@ $("message").addEventListener("click", () => {
   }
 });
 
-/* ---------- "হ্যাঁ" ফুলে ওঠা, "না" পালানো ---------- */
+/* ---------- "হ্যাঁ" ফুলে ওঠা, "না" এর খেলা ---------- */
 const NO_LABELS = ["না", "নাআআ", "একটু ভাবুন", "ধরো দেখি", "ধুর!", "উফ্"];
 const TAUNTS = ["ধরতে পারলে তো! 😏", "আরেকটু চেষ্টা করুন", "হাত কাঁপছে নাকি? 🤭", "এত সহজ না!",
   "\"হ্যাঁ\" টা কত বড় হচ্ছে দেখুন 👀", "প্রায় ধরে ফেলেছিলেন!", "আর একটু... 😈"];
 const CHAIN = ["সত্যি সত্যি পাগল হতে চান? 🤨", "একদম ১০০% নিশ্চিত? 😳", "শেষবার জিজ্ঞেস করছি... ফিরতে পারবেন না! 😈"];
 
 function growYes() {
-  $("yes").style.transform = "scale(" + Math.min(1 + (dodges + chainStep) * 0.12, 1.7) + ")";
+  $("yes").style.transform = "scale(" + Math.min(1 + (dodges + chainStep) * 0.1, 1.7) + ")";
 }
 function resetNo() {
   const b = $("no");
-  b.style.position = b.style.left = b.style.top = "";
+  b.style.position = b.style.left = b.style.top = b.style.transform = "";
+  $("buttons").classList.remove("flip");
+  document.querySelectorAll(".clone").forEach(x => x.remove());
 }
-function dodge(e) {
-  if (!cfg.runaway || dodges >= cfg.dodgeMax || !idle) return;
+function finishNo() {
+  resetNo();
+  $("no").textContent = "ঠিক আছে 😔";
+  $("taunt").textContent = "আচ্ছা, আপনার জিত। এবার চাপুন।";
+  beep(300, 0.25, "sawtooth");
+}
+function noAction(e) {
+  if (!idle) return;
+  if (Date.now() - lastDodge < 450) return;
+  if (cfg.noMode === "none" || dodges >= cfg.dodgeMax) { choose("no"); return; }
   if (e && e.preventDefault) e.preventDefault();
   dodges++;
   lastDodge = Date.now();
-  const b = $("no");
-  if (dodges >= cfg.dodgeMax) {
-    resetNo();
-    b.textContent = "ঠিক আছে 😔";
-    $("taunt").textContent = "আচ্ছা, আপনার জিত। এবার চাপুন।";
-    beep(300, 0.25, "sawtooth");
-    return;
+  if (dodges >= cfg.dodgeMax) { finishNo(); return; }
+  const b = $("no"), label = NO_LABELS[Math.min(dodges, NO_LABELS.length - 1)];
+  b.textContent = label;
+  if (cfg.noMode === "runaway") {
+    b.style.position = "fixed";
+    const w = innerWidth - b.offsetWidth - 16, h = innerHeight - b.offsetHeight - 16;
+    b.style.left = Math.max(8, Math.random() * w) + "px";
+    b.style.top = Math.max(64, Math.random() * h) + "px";
+  } else if (cfg.noMode === "shrink") {
+    b.style.transform = "scale(" + Math.max(0.4, 1 - dodges * 0.09) + ")";
+  } else if (cfg.noMode === "swap") {
+    $("buttons").classList.toggle("flip");
+  } else if (cfg.noMode === "clone") {
+    const c = document.createElement("button");
+    c.className = "clone";
+    c.textContent = label;
+    c.onclick = ev => noAction(ev);
+    $("buttons").append(c);
   }
-  b.textContent = NO_LABELS[Math.min(dodges, NO_LABELS.length - 1)];
-  b.style.position = "fixed";
-  const w = innerWidth - b.offsetWidth - 16, h = innerHeight - b.offsetHeight - 16;
-  b.style.left = Math.max(8, Math.random() * w) + "px";
-  b.style.top = Math.max(64, Math.random() * h) + "px";
   growYes();
   $("taunt").textContent = TAUNTS[(dodges - 1) % TAUNTS.length];
   beep(520 + Math.random() * 300, 0.12, "square", 0.05);
   if (navigator.vibrate) navigator.vibrate(40);
 }
-$("no").addEventListener("pointerdown", dodge);
-$("no").addEventListener("pointerenter", e => { if (e.pointerType === "mouse") dodge(e); });
+$("no").addEventListener("pointerdown", e => { if (cfg.noMode === "runaway") noAction(e); });
+$("no").addEventListener("pointerenter", e => { if (cfg.noMode === "runaway" && e.pointerType === "mouse") noAction(e); });
+$("no").onclick = e => noAction(e);
+
+/* ---------- রিপোর্ট কার্ড ও রাশিফল ---------- */
+const REPORT = [
+  () => "আইকিউ: " + bn(3 + Math.floor(Math.random() * 9)) + " (এখনো কমছে 📉)",
+  () => "মিম দেখার নেশা: " + bn(95 + Math.floor(Math.random() * 6)) + "%",
+  () => "রাতে জেগে থাকার সম্ভাবনা: " + bn(90 + Math.floor(Math.random() * 11)) + "%",
+  () => "বিনা কারণে হাসার ক্ষমতা: " + bn(92 + Math.floor(Math.random() * 9)) + "%",
+  () => "চায়ের প্রতি ভালোবাসা: " + bn(96 + Math.floor(Math.random() * 5)) + "%",
+  () => "'আসছি' বলে না আসার দক্ষতা: " + bn(88 + Math.floor(Math.random() * 13)) + "%",
+  () => "ফোন হাতে নিয়ে ফোন খোঁজা: আজ " + bn(1 + Math.floor(Math.random() * 5)) + " বার"
+];
+const HORO = [
+  "আজ কেউ আপনাকে পাগল বললে খুশি হোন, কারণ সে ঠিকই বলেছে।",
+  "আজ আপনার ভাগ্যে আছে অকারণ হাসি আর অসময়ের চা।",
+  "আজ কোনো বড় সিদ্ধান্ত নেবেন না, নিলে সেটাও পাগলামিই হবে।",
+  "আজ আপনি যা-ই করুন, লোকে বলবে 'পাগল!' — গর্ব করুন।"
+];
+function renderReport() {
+  const box = $("report");
+  box.textContent = "";
+  const idx = REPORT.map((_, i) => i).sort(() => Math.random() - 0.5).slice(0, 3);
+  idx.forEach(i => { const d = document.createElement("div"); d.textContent = "📊 " + REPORT[i](); box.append(d); });
+  const h = document.createElement("div");
+  h.textContent = "🔮 আজকের রাশিফল: " + pick(HORO);
+  box.append(h);
+}
 
 /* ---------- ফলাফল ---------- */
 function confetti() {
@@ -369,6 +503,7 @@ function choose(kind) {
     lastLevel = levelOf(lastPct);
     $("pct").textContent = "পাগলামি মিটার: " + bn(lastPct) + "%";
     $("level").textContent = lastLevel;
+    renderReport();
     $("bar").style.width = "0";
     requestAnimationFrame(() => requestAnimationFrame(() => { $("bar").style.width = lastPct + "%"; }));
     confetti();
@@ -401,25 +536,67 @@ $("yes").onclick = () => {
   }
   choose("yes");
 };
-$("no").onclick = () => {
-  if (!idle) return;
-  if (Date.now() - lastDodge < 450) return;
-  if (cfg.runaway && dodges < cfg.dodgeMax) { dodge(); return; }
-  choose("no");
-};
 $("backBtn").onclick = goBack;
 
-$("share").onclick = async () => {
+async function shareText(text) {
   const url = location.href.split("?")[0];
   try {
-    if (navigator.share) await navigator.share({ title: cfg.question, text: "তুমিও দেখো কতটা পাগল! 🤪", url });
-    else { await navigator.clipboard.writeText(url); $("share").textContent = "লিংক কপি হয়েছে ✓"; }
+    if (navigator.share) await navigator.share({ title: cfg.question, text, url });
+    else { await navigator.clipboard.writeText(text + " " + url); showToast("লিংক কপি হয়েছে ✓"); }
   } catch (e) {}
-};
+}
+$("share").onclick = () => shareText("তুমিও দেখো কতটা পাগল! 🤪");
+
+/* ---------- কুইজ ---------- */
+const QUIZ = [
+  { q: "ছুটির দিনে আপনি কী করেন?", o: ["সারাদিন ঘুমাই 😴", "বিরিয়ানি খুঁজি 🍛", "ফোনে স্ক্রল করি 📱"] },
+  { q: "রাত ২টায় আপনি কোথায়?", o: ["বিছানায়, স্বপ্নের দেশে", "ফ্রিজের সামনে", "রিলস দেখছি"] },
+  { q: "বন্ধু ডাকলে কী বলেন?", o: ["আসছি... (আসলে ঘুমাচ্ছি)", "খাওয়ানো হলে যাব", "নেট থাকলে আসব"] },
+  { q: "আপনার সুপারপাওয়ার কোনটা?", o: ["যেকোনো জায়গায় ঘুমানো", "একসাথে ৫ প্লেট খাওয়া", "এক হাতে সব ফোনের কাজ"] }
+];
+const TYPES = [
+  { n: "ঘুমকাতুরে পাগল 😴", d: "আপনার স্বপ্নও আপনাকে ডেকে বলে, 'আর কত ঘুমাবে?'" },
+  { n: "খাদ্যরসিক পাগল 🍛", d: "আপনার জীবনের একটাই প্রশ্ন: 'আজ কী খাব?'" },
+  { n: "ফোনখোর পাগল 📱", d: "ফোনের চার্জ ১% হলে আপনার হৃদস্পন্দনও ১% হয়ে যায়।" }
+];
+let qi = 0, qa = [0, 0, 0];
+function quizStart() { qi = 0; qa = [0, 0, 0]; $("quizModal").hidden = false; quizRender(); }
+function quizRender() {
+  const body = $("qzBody");
+  body.textContent = "";
+  if (qi >= QUIZ.length) {
+    let best = 0;
+    qa.forEach((v, i) => { if (v > qa[best]) best = i; });
+    const t = TYPES[best];
+    $("qzTitle").textContent = "আপনার ফলাফল";
+    const h = document.createElement("h3"); h.textContent = t.n;
+    const p = document.createElement("p"); p.textContent = t.d;
+    const sb = document.createElement("button"); sb.className = "opt"; sb.textContent = "বন্ধুকে চ্যালেঞ্জ করুন 🔗";
+    sb.onclick = () => shareText("আমি একজন " + t.n + "! তুমি কোন টাইপের পাগল? 🤪");
+    const rb = document.createElement("button"); rb.className = "opt"; rb.textContent = "আবার খেলুন 🔁";
+    rb.onclick = quizStart;
+    body.append(h, p, sb, rb);
+    winSound(); confetti();
+    return;
+  }
+  $("qzTitle").textContent = "প্রশ্ন " + bn(qi + 1) + "/" + bn(QUIZ.length);
+  const q = QUIZ[qi];
+  const p = document.createElement("p");
+  p.textContent = q.q; p.style.fontWeight = "700";
+  body.append(p);
+  q.o.forEach((txt, i) => {
+    const b = document.createElement("button");
+    b.className = "opt"; b.textContent = txt;
+    b.onclick = () => { qa[i]++; qi++; beep(500 + i * 100, 0.08); quizRender(); };
+    body.append(b);
+  });
+}
+$("quizBtn").onclick = quizStart;
+$("qzClose").onclick = () => { $("quizModal").hidden = true; };
 
 /* ---------- সার্টিফিকেট ---------- */
 async function makeCert() {
-  let name = ($("nameIn").value.trim() || "নামহীন পাগল").slice(0, 30);
+  const name = ($("nameIn").value.trim() || "নামহীন পাগল").slice(0, 30);
   try { await document.fonts.load('700 40px "Hind Siliguri"'); } catch (e) {}
   const W = 900, H = 620, c = document.createElement("canvas");
   c.width = W; c.height = H;
@@ -557,31 +734,35 @@ $("loginGo").onclick = async () => {
 };
 
 /* ---------- অ্যাডমিন প্যানেল ---------- */
+let listLines = [];
 async function openAdmin() {
   $("adminModal").hidden = false;
   $("theme").value = cfg.theme;
+  $("randomTheme").checked = !!cfg.randomTheme;
   $("qText").value = cfg.question;
   $("yText").value = cfg.yesText;
   $("nText").value = cfg.noText;
+  $("noMode").value = cfg.noMode;
   $("dodgeMax").value = String(cfg.dodgeMax);
-  $("runaway").checked = !!cfg.runaway;
-  $("chain").checked = !!cfg.chain;
-  $("cert").checked = !!cfg.cert;
-  $("sound").checked = !!cfg.sound;
-  $("trail").checked = !!cfg.trail;
+  ["chain", "cert", "quiz", "counter", "toasts", "shake", "sound", "trail"].forEach(k => { $(k).checked = !!cfg[k]; });
   const box = $("visits");
   box.textContent = "লোড হচ্ছে...";
+  listLines = [];
   try {
     const snap = await getDocs(query(collection(db, "visits"), orderBy("time", "desc"), limit(200)));
     box.textContent = "";
     let visits = 0, yes = 0, no = 0;
+    const counts = {};
     snap.forEach(d => {
       const v = d.data();
-      if (v.kind === "click") { v.choice === "yes" ? yes++ : no++; } else visits++;
       const p = prettyDevice(v.device);
+      if (v.kind === "click") { v.choice === "yes" ? yes++ : no++; }
+      else { visits++; counts[p.text] = (counts[p.text] || 0) + 1; }
       const row = document.createElement("div");
       row.className = "visit";
-      if (v.kind === "click") row.append(document.createTextNode("👉 " + (v.choice === "yes" ? "হ্যাঁ" : "না") + " বেছেছে: "));
+      const when = v.time ? v.time.toDate().toLocaleString("bn-BD") : "";
+      const pre = v.kind === "click" ? "👉 " + (v.choice === "yes" ? "হ্যাঁ" : "না") + " বেছেছে: " : "";
+      if (pre) row.append(document.createTextNode(pre));
       const b = document.createElement("b");
       b.textContent = p.text;
       row.append(b);
@@ -591,8 +772,7 @@ async function openAdmin() {
         c.textContent = " (" + p.code + ")";
         row.append(c);
       }
-      row.append(document.createTextNode(" · " + (v.browser || "") + " · " + (v.screen || "") + " · " +
-        (v.time ? v.time.toDate().toLocaleString("bn-BD") : "")));
+      row.append(document.createTextNode(" · " + (v.browser || "") + " · " + (v.screen || "") + " · " + when));
       if (p.search) {
         row.append(document.createTextNode(" · "));
         const a = document.createElement("a");
@@ -602,30 +782,34 @@ async function openAdmin() {
         a.textContent = "Google-এ খুঁজুন";
         row.append(a);
       }
+      listLines.push(pre + p.text + (p.code ? " (" + p.code + ")" : "") + " · " + (v.browser || "") + " · " + (v.screen || "") + " · " + when);
       box.append(row);
     });
-    $("stats").textContent = "ঢুকেছে: " + bn(visits) + " · হ্যাঁ: " + bn(yes) + " · না: " + bn(no);
+    const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, n]) => k + " (" + bn(n) + ")").join(", ");
+    $("stats").textContent = "ঢুকেছে: " + bn(visits) + " · হ্যাঁ: " + bn(yes) + " · না: " + bn(no) + (top ? " · সবচেয়ে বেশি: " + top : "");
     if (snap.empty) box.textContent = "এখনো কেউ ঢোকেনি।";
   } catch (e) {
     box.textContent = "তালিকা লোড করা যায়নি।";
   }
 }
+$("copyList").onclick = async () => {
+  try { await navigator.clipboard.writeText(listLines.join("\n")); $("copyList").textContent = "কপি হয়েছে ✓"; }
+  catch (e) { $("copyList").textContent = "কপি করা যায়নি"; }
+};
 $("adminClose").onclick = () => $("adminModal").hidden = true;
 $("logout").onclick = async () => { await signOut(auth); $("adminModal").hidden = true; };
 
 $("saveCfg").onclick = async () => {
   const n = {
     theme: $("theme").value,
+    randomTheme: $("randomTheme").checked,
     question: $("qText").value.trim() || cfg.question,
     yesText: $("yText").value.trim() || cfg.yesText,
     noText: $("nText").value.trim() || cfg.noText,
-    dodgeMax: parseInt($("dodgeMax").value, 10) || 7,
-    runaway: $("runaway").checked,
-    chain: $("chain").checked,
-    cert: $("cert").checked,
-    sound: $("sound").checked,
-    trail: $("trail").checked
+    noMode: $("noMode").value,
+    dodgeMax: parseInt($("dodgeMax").value, 10) || 7
   };
+  ["chain", "cert", "quiz", "counter", "toasts", "shake", "sound", "trail"].forEach(k => { n[k] = $(k).checked; });
   $("cfgMsg").textContent = "সেভ হচ্ছে...";
   try {
     await setDoc(doc(db, "config", "site"), n, { merge: true });
