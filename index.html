@@ -12,33 +12,43 @@
   [data-theme=sunset]{--bg:#3a1c3d;--text:#fff1e0;--yes:#ffb347;--yes-text:#3a1c3d;--no:#ff5e78;--card:#52284f}
   [data-theme=ocean]{--bg:#06283d;--text:#e6f6ff;--yes:#47b5ff;--yes-text:#06283d;--no:#ff7b7b;--card:#0b3a57}
   [data-theme=retro]{--bg:#f6ecd2;--text:#2b1f14;--yes:#2f9e44;--yes-text:#fff;--no:#d6336c;--card:#fff8e6}
+  [data-theme=candy]{--bg:#ffe3f1;--text:#5a1a3c;--yes:#ff4fa3;--yes-text:#fff;--no:#7b61ff;--card:#fff0f8}
+  [data-theme=matrix]{--bg:#000;--text:#39ff14;--yes:#39ff14;--yes-text:#000;--no:#ff3131;--card:#0a1a0a}
+  [data-theme=galaxy]{--bg:#0b0030;--text:#f0e6ff;--yes:#c77dff;--yes-text:#10002b;--no:#ff6bb3;--card:#240046}
+  [data-theme=galaxy] body{background:radial-gradient(circle at 30% 20%,#3a1c7a,#0b0030 60%)}
   *{box-sizing:border-box}
   html,body{margin:0;min-height:100%}
   body{background:var(--bg);color:var(--text);font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;
-    min-height:100vh;display:flex;justify-content:center;align-items:center;padding:64px 16px 24px;text-align:center;overflow-x:hidden}
+    min-height:100vh;display:flex;justify-content:center;align-items:center;padding:64px 16px 40px;text-align:center;overflow-x:hidden}
   #stage{display:flex;flex-direction:column;align-items:center;width:100%}
-  h1{font-size:clamp(1.8rem,6vw,3.4rem);line-height:1.3;margin:0 0 16px;max-width:20ch}
-  .taunt{min-height:1.6em;margin:0 0 14px;font-size:1.1rem;opacity:.85}
+  h1{font-size:clamp(1.8rem,6vw,3.4rem);line-height:1.3;margin:0 0 16px;max-width:20ch;cursor:default}
+  .taunt{min-height:1.6em;margin:0 0 14px;font-size:1.1rem;opacity:.85;max-width:30ch}
   .buttons{display:flex;gap:16px;align-items:center}
   button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:999px}
   .buttons button{font-size:1.4rem;padding:12px 40px;transition:transform .15s ease}
-  button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+  button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--text);outline-offset:3px}
   #yes{background:var(--yes);color:var(--yes-text)}
   #no{background:var(--no);color:#fff;z-index:6}
-  #photo{margin-top:22px;max-width:min(90vw,480px);max-height:50vh;border-radius:12px}
+  #photo{margin-top:18px;max-width:min(90vw,480px);max-height:40vh;border-radius:12px}
   .meter{width:min(80vw,320px);height:14px;border-radius:99px;background:rgba(127,127,127,.3);overflow:hidden;margin:0 auto 6px}
   #bar{height:100%;width:0;background:var(--yes);transition:width 1.2s ease}
+  .level{font-size:1.25rem;font-weight:700;margin-top:4px}
   .spin{width:36px;height:36px;border:4px solid rgba(127,127,127,.3);border-top-color:var(--yes);border-radius:50%;animation:rot .8s linear infinite;margin:0 auto}
-  .share{margin-top:18px;background:var(--card);color:var(--text);padding:10px 22px;font-size:1rem}
+  .share{margin-top:14px;background:var(--card);color:var(--text);padding:10px 22px;font-size:1rem;display:inline-block;text-decoration:none;border-radius:999px;font-weight:700}
+  .nameIn{margin-top:16px;width:min(80vw,320px);padding:10px 14px;border-radius:12px;border:0;font:inherit;text-align:center}
+  #certImg{margin-top:14px;max-width:min(92vw,520px);border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
   .admin-btn{position:fixed;top:12px;left:12px;z-index:5;background:var(--card);color:var(--text);font-size:.95rem;padding:8px 16px}
   .back-btn{position:fixed;top:12px;right:12px;z-index:5;background:var(--card);color:var(--text);font-size:.95rem;padding:8px 16px;display:none}
-  .float,.fall{position:fixed;pointer-events:none;user-select:none}
+  .snd{position:fixed;bottom:12px;left:12px;z-index:5;background:var(--card);color:var(--text);font-size:1.1rem;padding:8px 14px}
+  .float,.fall,.trail{position:fixed;pointer-events:none;user-select:none}
   .float{bottom:-50px;opacity:.18;font-size:2rem;animation:up linear infinite}
   .fall{top:-40px;font-size:1.6rem;z-index:20;animation:fall linear forwards}
+  .trail{z-index:15;font-size:1.2rem;transform:translate(-50%,-50%);animation:fade .7s forwards}
   .shake{animation:shake .6s}
   @keyframes rot{to{transform:rotate(360deg)}}
   @keyframes up{to{transform:translateY(-115vh) rotate(40deg)}}
   @keyframes fall{to{transform:translateY(112vh) rotate(360deg)}}
+  @keyframes fade{to{opacity:0;transform:translate(-50%,-130%) scale(.5)}}
   @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-8px)}80%{transform:translateX(8px)}}
   .modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px;z-index:30}
   .modal[hidden],[hidden]{display:none!important}
@@ -63,6 +73,7 @@
 
 <button class="admin-btn" id="adminBtn">অ্যাডমিন লগইন</button>
 <button class="back-btn" id="backBtn">← ফিরে যান</button>
+<button class="snd" id="sndBtn" aria-label="সাউন্ড চালু বা বন্ধ">🔊</button>
 <div id="bg" aria-hidden="true"></div>
 
 <main id="stage">
@@ -76,7 +87,16 @@
   <div id="result" hidden>
     <div class="meter"><div id="bar"></div></div>
     <div id="pct"></div>
+    <div class="level" id="level"></div>
     <img id="photo" src="photo.jpg.PNG" alt="ছবি">
+    <div id="certArea">
+      <input class="nameIn" id="nameIn" type="text" maxlength="30" placeholder="আপনার নাম লিখুন (সার্টিফিকেটের জন্য)">
+      <br><button class="share" id="certBtn">সার্টিফিকেট বানান 📜</button>
+      <div id="certBox" hidden>
+        <img id="certImg" alt="পাগলত্ব সনদ"><br>
+        <a class="share" id="certDl" download="pagol-sonod.png">ডাউনলোড করুন ⬇️</a>
+      </div>
+    </div>
     <br><button class="share" id="share">বন্ধুকে পাঠান 🔗</button>
   </div>
 </main>
@@ -110,6 +130,9 @@
       <option value="sunset">সানসেট</option>
       <option value="ocean">ওশান</option>
       <option value="retro">রেট্রো</option>
+      <option value="candy">ক্যান্ডি</option>
+      <option value="matrix">ম্যাট্রিক্স</option>
+      <option value="galaxy">গ্যালাক্সি</option>
     </select>
     <label for="qText">প্রশ্ন</label>
     <input type="text" id="qText">
@@ -117,7 +140,19 @@
     <input type="text" id="yText">
     <label for="nText">"না" চাপলে যে লেখা আসবে</label>
     <input type="text" id="nText">
+    <label for="dodgeMax">"না" বাটন কতবার পালাবে</label>
+    <select id="dodgeMax">
+      <option value="3">৩ বার</option>
+      <option value="5">৫ বার</option>
+      <option value="7">৭ বার</option>
+      <option value="10">১০ বার</option>
+      <option value="15">১৫ বার</option>
+    </select>
     <label class="chk"><input type="checkbox" id="runaway"> "না" বাটন পালিয়ে যাবে</label>
+    <label class="chk"><input type="checkbox" id="chain"> "হ্যাঁ" চাপলে আরও প্রশ্ন আসবে</label>
+    <label class="chk"><input type="checkbox" id="cert"> সার্টিফিকেট বানানোর সুবিধা</label>
+    <label class="chk"><input type="checkbox" id="sound"> সাউন্ড</label>
+    <label class="chk"><input type="checkbox" id="trail"> আঙুল বা মাউসের পেছনে ইমোজি</label>
     <div class="row"><button id="saveCfg">সেটিং সেভ করুন</button></div>
     <div class="msg" id="cfgMsg"></div>
 
@@ -166,21 +201,41 @@ const cfg = {
   question: "আপনি কি পাগল হতে চান?",
   yesText: "ধন্যবাদ আপনাকে পাগল হওয়ার জন্য",
   noText: "না বলে লাভ নেই আপনি পাগল হয়ে গেছেন",
-  runaway: true,
+  runaway: true, dodgeMax: 7, chain: true, cert: true, sound: true, trail: true,
   image: ""
 };
-let idle = true;
+let idle = true, chainStep = 0, dodges = 0, lastDodge = 0, muted = false;
+
 function applyCfg() {
   document.documentElement.dataset.theme = cfg.theme;
-  if (idle) $("message").textContent = cfg.question;
+  if (idle && chainStep === 0) $("message").textContent = cfg.question;
   if (cfg.image) $("photo").src = cfg.image;
+  $("sndBtn").style.display = cfg.sound ? "" : "none";
+  $("certArea").hidden = !cfg.cert;
 }
 getDoc(doc(db, "config", "site")).then(s => {
   if (s.exists()) Object.assign(cfg, s.data());
   applyCfg();
 }).catch(() => {});
 
-/* ---------- ভাসমান ইমোজি ---------- */
+/* ---------- সাউন্ড (ফাইল ছাড়া) ---------- */
+let AC;
+function beep(freq, dur, type = "sine", vol = 0.07, delay = 0) {
+  if (!cfg.sound || muted) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + delay;
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(AC.destination);
+    o.start(t); o.stop(t + dur);
+  } catch (e) {}
+}
+const winSound = () => [523, 659, 784, 1046].forEach((f, i) => beep(f, 0.18, "triangle", 0.09, i * 0.11));
+$("sndBtn").onclick = () => { muted = !muted; $("sndBtn").textContent = muted ? "🔇" : "🔊"; };
+
+/* ---------- ভাসমান ইমোজি ও ট্রেইল ---------- */
 (function () {
   const E = ["🤪", "🌀", "🤡", "✨", "🎈", "😜"];
   for (let i = 0; i < 9; i++) {
@@ -193,40 +248,90 @@ getDoc(doc(db, "config", "site")).then(s => {
     $("bg").append(s);
   }
 })();
+const TR = ["✨", "🌀", "🤪", "⭐", "💫"];
+let lastTrail = 0;
+addEventListener("pointermove", e => {
+  if (!cfg.trail) return;
+  const n = Date.now();
+  if (n - lastTrail < 70) return;
+  lastTrail = n;
+  const s = document.createElement("span");
+  s.className = "trail";
+  s.textContent = TR[Math.floor(Math.random() * TR.length)];
+  s.style.left = e.clientX + "px";
+  s.style.top = e.clientY + "px";
+  document.body.append(s);
+  setTimeout(() => s.remove(), 700);
+});
 
-/* ---------- পালানো "না" বাটন ---------- */
-const MAX = 7;
-let dodges = 0;
+/* ---------- ছোট ছোট চমক ---------- */
+function greet() {
+  const h = new Date().getHours();
+  if (h >= 23 || h < 5) return "এত রাতে জেগে আছেন? পাগলামির লক্ষণ 🌙";
+  if (h < 12) return "সকাল সকাল পাগল হতে এলেন? ☀️";
+  if (h < 17) return "দুপুরে কাজ নেই বুঝি? 😄";
+  return "সন্ধ্যায় আড্ডা দিতে এলেন? 🌆";
+}
+$("taunt").textContent = greet();
+
+const T0 = document.title;
+document.addEventListener("visibilitychange", () => {
+  document.title = document.hidden ? "কই যাচ্ছেন? 😢" : T0;
+});
+
+let tapN = 0, tapT = 0;
+$("message").addEventListener("click", () => {
+  const n = Date.now();
+  tapN = n - tapT < 1500 ? tapN + 1 : 1;
+  tapT = n;
+  if (tapN >= 5) {
+    tapN = 0;
+    confetti();
+    winSound();
+    $("taunt").textContent = "🕵️ গোপন দরজা খুঁজে পেয়েছেন! আসলে আপনি আগে থেকেই পাগল।";
+  }
+});
+
+/* ---------- "হ্যাঁ" ফুলে ওঠা, "না" পালানো ---------- */
+const NO_LABELS = ["না", "নাআআ", "একটু ভাবুন", "ধরো দেখি", "ধুর!", "উফ্"];
 const TAUNTS = ["ধরতে পারলে তো! 😏", "আরেকটু চেষ্টা করুন", "হাত কাঁপছে নাকি? 🤭", "এত সহজ না!",
   "\"হ্যাঁ\" টা কত বড় হচ্ছে দেখুন 👀", "প্রায় ধরে ফেলেছিলেন!", "আর একটু... 😈"];
+const CHAIN = ["সত্যি সত্যি পাগল হতে চান? 🤨", "একদম ১০০% নিশ্চিত? 😳", "শেষবার জিজ্ঞেস করছি... ফিরতে পারবেন না! 😈"];
 
+function growYes() {
+  $("yes").style.transform = "scale(" + Math.min(1 + (dodges + chainStep) * 0.12, 1.7) + ")";
+}
 function resetNo() {
   const b = $("no");
   b.style.position = b.style.left = b.style.top = "";
 }
 function dodge(e) {
-  if (!cfg.runaway || dodges >= MAX || !idle) return;
+  if (!cfg.runaway || dodges >= cfg.dodgeMax || !idle) return;
   if (e && e.preventDefault) e.preventDefault();
   dodges++;
+  lastDodge = Date.now();
   const b = $("no");
-  if (dodges >= MAX) {
+  if (dodges >= cfg.dodgeMax) {
     resetNo();
     b.textContent = "ঠিক আছে 😔";
     $("taunt").textContent = "আচ্ছা, আপনার জিত। এবার চাপুন।";
+    beep(300, 0.25, "sawtooth");
     return;
   }
+  b.textContent = NO_LABELS[Math.min(dodges, NO_LABELS.length - 1)];
   b.style.position = "fixed";
   const w = innerWidth - b.offsetWidth - 16, h = innerHeight - b.offsetHeight - 16;
   b.style.left = Math.max(8, Math.random() * w) + "px";
   b.style.top = Math.max(64, Math.random() * h) + "px";
-  $("yes").style.transform = "scale(" + Math.min(1 + dodges * 0.12, 1.7) + ")";
+  growYes();
   $("taunt").textContent = TAUNTS[(dodges - 1) % TAUNTS.length];
+  beep(520 + Math.random() * 300, 0.12, "square", 0.05);
   if (navigator.vibrate) navigator.vibrate(40);
 }
 $("no").addEventListener("pointerdown", dodge);
 $("no").addEventListener("pointerenter", e => { if (e.pointerType === "mouse") dodge(e); });
 
-/* ---------- নির্বাচন ও ফলাফল ---------- */
+/* ---------- ফলাফল ---------- */
 function confetti() {
   const E = ["🤪", "🎉", "🌀", "✨", "🤡", "🎈"];
   for (let i = 0; i < 36; i++) {
@@ -240,50 +345,113 @@ function confetti() {
     setTimeout(() => s.remove(), 5600);
   }
 }
+const LOAD = ["মগজ স্ক্যান হচ্ছে... 🧠", "পাগলামির মাত্রা মাপা হচ্ছে... 📏", "ফলাফল তৈরি হচ্ছে... 🤪"];
+function levelOf(p) {
+  return p >= 100 ? "পদবি: পাগলদের রাজা 👑" : p >= 97 ? "পদবি: মহা পাগল 🤡" :
+    p >= 94 ? "পদবি: বেশ পাগল 🤪" : "পদবি: সামান্য পাগল 🙂";
+}
+let lastPct = 90, lastLevel = "";
+
 function choose(kind) {
   if (!idle) return;
   idle = false;
   logClick(kind);
   $("buttons").style.display = "none";
   $("taunt").textContent = "";
-  $("message").textContent = "আপনার পাগলামি পরীক্ষা করা হচ্ছে...";
   $("loading").hidden = false;
+  LOAD.forEach((t, i) => setTimeout(() => { $("message").textContent = t; beep(400 + i * 120, 0.08); }, i * 600));
   setTimeout(() => {
     $("loading").hidden = true;
     $("message").textContent = kind === "yes" ? cfg.yesText : cfg.noText;
     $("result").hidden = false;
     $("backBtn").style.display = "block";
-    const pct = 90 + Math.floor(Math.random() * 11);
-    $("pct").textContent = "পাগলামি মিটার: " + bn(pct) + "%";
+    lastPct = 90 + Math.floor(Math.random() * 11);
+    lastLevel = levelOf(lastPct);
+    $("pct").textContent = "পাগলামি মিটার: " + bn(lastPct) + "%";
+    $("level").textContent = lastLevel;
     $("bar").style.width = "0";
-    requestAnimationFrame(() => requestAnimationFrame(() => { $("bar").style.width = pct + "%"; }));
+    requestAnimationFrame(() => requestAnimationFrame(() => { $("bar").style.width = lastPct + "%"; }));
     confetti();
+    winSound();
     $("stage").classList.add("shake");
     setTimeout(() => $("stage").classList.remove("shake"), 700);
-  }, 1500);
+  }, 1900);
 }
 function goBack() {
-  idle = true;
-  dodges = 0;
+  idle = true; dodges = 0; chainStep = 0;
   resetNo();
   $("no").textContent = "না";
   $("yes").style.transform = "";
   $("buttons").style.display = "";
   $("result").hidden = true;
+  $("certBox").hidden = true;
+  $("share").textContent = "বন্ধুকে পাঠান 🔗";
   $("backBtn").style.display = "none";
-  $("taunt").textContent = "";
+  $("taunt").textContent = greet();
   $("message").textContent = cfg.question;
 }
-$("yes").onclick = () => choose("yes");
-$("no").onclick = () => { if (cfg.runaway && dodges < MAX) { dodge(); return; } choose("no"); };
+$("yes").onclick = () => {
+  if (!idle) return;
+  if (cfg.chain && chainStep < CHAIN.length) {
+    $("message").textContent = CHAIN[chainStep++];
+    $("taunt").textContent = "";
+    growYes();
+    beep(660, 0.12, "triangle");
+    return;
+  }
+  choose("yes");
+};
+$("no").onclick = () => {
+  if (!idle) return;
+  if (Date.now() - lastDodge < 450) return;
+  if (cfg.runaway && dodges < cfg.dodgeMax) { dodge(); return; }
+  choose("no");
+};
 $("backBtn").onclick = goBack;
+
 $("share").onclick = async () => {
   const url = location.href.split("?")[0];
   try {
-    if (navigator.share) await navigator.share({ title: cfg.question, url });
+    if (navigator.share) await navigator.share({ title: cfg.question, text: "তুমিও দেখো কতটা পাগল! 🤪", url });
     else { await navigator.clipboard.writeText(url); $("share").textContent = "লিংক কপি হয়েছে ✓"; }
   } catch (e) {}
 };
+
+/* ---------- সার্টিফিকেট ---------- */
+async function makeCert() {
+  let name = ($("nameIn").value.trim() || "নামহীন পাগল").slice(0, 30);
+  try { await document.fonts.load('700 40px "Hind Siliguri"'); } catch (e) {}
+  const W = 900, H = 620, c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const x = c.getContext("2d");
+  const g = x.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, "#fff4d6"); g.addColorStop(1, "#ffd9a0");
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.strokeStyle = "#b8860b"; x.lineWidth = 10; x.strokeRect(24, 24, W - 48, H - 48);
+  x.lineWidth = 2; x.strokeRect(40, 40, W - 80, H - 80);
+  x.textAlign = "center";
+  const F = s => '700 ' + s + 'px "Hind Siliguri","Noto Sans Bengali",sans-serif';
+  x.fillStyle = "#3b2a14";
+  x.font = F(46); x.fillText("🤪 পাগলত্ব সনদ 🤪", W / 2, 125);
+  x.font = F(28); x.fillText("এই মর্মে প্রত্যয়ন করা যাচ্ছে যে", W / 2, 195);
+  let size = 64;
+  x.font = F(size);
+  while (x.measureText(name).width > W - 160 && size > 24) { size -= 4; x.font = F(size); }
+  x.fillStyle = "#b3261e"; x.fillText(name, W / 2, 280);
+  x.fillStyle = "#3b2a14"; x.font = F(28);
+  x.fillText("সফলভাবে পাগল হওয়ার যোগ্যতা অর্জন করেছেন", W / 2, 345);
+  x.font = F(30);
+  x.fillText("পাগলামির মাত্রা: " + bn(lastPct) + "%  ·  " + (lastLevel || levelOf(lastPct)), W / 2, 405);
+  x.font = F(24);
+  x.fillText("তারিখ: " + new Date().toLocaleDateString("bn-BD") + "   |   সনদ নং: PG-" + Math.floor(100000 + Math.random() * 900000), W / 2, 485);
+  x.font = F(22); x.fillText("— পাগলামি বিভাগ —", W / 2, 550);
+  const url = c.toDataURL("image/png");
+  $("certImg").src = url;
+  $("certDl").href = url;
+  $("certBox").hidden = false;
+  winSound();
+}
+$("certBtn").onclick = makeCert;
 
 /* ---------- ফোনের নামের তালিকা ---------- */
 const XIAOMI = {
@@ -395,7 +563,12 @@ async function openAdmin() {
   $("qText").value = cfg.question;
   $("yText").value = cfg.yesText;
   $("nText").value = cfg.noText;
+  $("dodgeMax").value = String(cfg.dodgeMax);
   $("runaway").checked = !!cfg.runaway;
+  $("chain").checked = !!cfg.chain;
+  $("cert").checked = !!cfg.cert;
+  $("sound").checked = !!cfg.sound;
+  $("trail").checked = !!cfg.trail;
   const box = $("visits");
   box.textContent = "লোড হচ্ছে...";
   try {
@@ -446,7 +619,12 @@ $("saveCfg").onclick = async () => {
     question: $("qText").value.trim() || cfg.question,
     yesText: $("yText").value.trim() || cfg.yesText,
     noText: $("nText").value.trim() || cfg.noText,
-    runaway: $("runaway").checked
+    dodgeMax: parseInt($("dodgeMax").value, 10) || 7,
+    runaway: $("runaway").checked,
+    chain: $("chain").checked,
+    cert: $("cert").checked,
+    sound: $("sound").checked,
+    trail: $("trail").checked
   };
   $("cfgMsg").textContent = "সেভ হচ্ছে...";
   try {
@@ -491,6 +669,8 @@ $("saveImg").onclick = async () => {
     $("imgMsg").textContent = "সেভ করা যায়নি, আবার চেষ্টা করুন।";
   }
 };
+
+applyCfg();
 </script>
 </body>
 </html>
